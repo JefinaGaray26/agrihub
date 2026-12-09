@@ -1,0 +1,20 @@
+// One place that describes the three roles: where each lands after login,
+// how it is labelled, and which navigation links it sees.
+// Later milestones add more links here.
+export const ROLE_HOME = {
+  admin: '/admin',
+  farmer: '/farmer',
+  customer: '/customer',
+};
+
+export const ROLE_LABEL = {
+  admin: 'Administrator',
+  farmer: 'Farmer',
+  customer: 'Customer',
+};
+
+export const NAV_BY_ROLE = {
+  admin: [{ to: '/admin', label: 'Dashboard' }],
+  farmer: [{ to: '/farmer', label: 'Dashboard' }],
+  customer: [{ to: '/customer', label: 'Dashboard' }],
+};
