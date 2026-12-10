@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Archives (for example node_modules.zip) must never be committed
+*.zip
