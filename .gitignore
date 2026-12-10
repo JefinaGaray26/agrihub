@@ -1,4 +1,4 @@
-# Logs
+﻿# Logs
 logs
 *.log
 npm-debug.log*
@@ -7,10 +7,19 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
 *.local
+
+# Archives
+*.zip
 
 # Editor directories and files
 .vscode/*
@@ -22,11 +31,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# Archives (for example node_modules.zip) must never be committed
-*.zip

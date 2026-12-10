@@ -70,3 +70,52 @@ export function validateProfile(values, role) {
   }
   return errors;
 }
+
+// ----- Product form (Farmer module) -----
+
+// Must match the CHECK rule on products.unit in the database.
+export const PRODUCT_UNITS = ['kg', 'g', 'piece', 'bundle', 'sack', 'dozen', 'liter'];
+
+// Up to 10 digits before the point and 2 after it, like numeric(12,2).
+const MONEY_PATTERN = /^\d{1,10}(\.\d{1,2})?$/;
+
+export function validateProduct(values) {
+  const errors = {};
+  const name = values.name.trim();
+  if (name.length < 2) {
+    errors.name = 'Enter a product name (at least 2 characters).';
+  } else if (name.length > 100) {
+    errors.name = 'Use 100 characters or fewer.';
+  }
+  if (!values.categoryId) {
+    errors.categoryId = 'Choose a category.';
+  }
+  if (!PRODUCT_UNITS.includes(values.unit)) {
+    errors.unit = 'Choose a unit.';
+  }
+  const price = values.price.trim();
+  if (!price) {
+    errors.price = 'Enter the price per unit.';
+  } else if (!MONEY_PATTERN.test(price)) {
+    errors.price = 'Use a number with at most 2 decimal places, for example 45.50.';
+  } else if (Number(price) <= 0) {
+    errors.price = 'The price must be greater than zero.';
+  }
+  if (values.description.trim().length > 500) {
+    errors.description = 'Use 500 characters or fewer.';
+  }
+  return errors;
+}
+
+// Turns the form values into the columns sent to the database.
+// farmer_id is NOT here: it is added by createProduct() and can never be edited.
+export function toProductPayload(values) {
+  return {
+    name: values.name.trim(),
+    category_id: values.categoryId,
+    unit: values.unit,
+    price_per_unit: Number(values.price.trim()),
+    description: values.description.trim() || null,
+    is_listed: Boolean(values.isListed),
+  };
+}

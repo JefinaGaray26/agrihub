@@ -125,3 +125,40 @@
   .container { padding-inline: var(--space-5); }
   .role-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ---------- Farmer module: pages, tables, badges, dialogs ---------- */
+.page-header { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; justify-content: space-between; }
+.toolbar { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+.inline-loader { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; }
+.empty-state { text-align: center; display: grid; gap: var(--space-3); justify-items: center; }
+.form-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.checkbox-row { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) var(--space-4); border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.checkbox-row input { margin-top: 0.3rem; width: 20px; height: 20px; accent-color: var(--green-700); }
+.checkbox-row strong, .checkbox-row small { display: block; }
+.checkbox-row small { color: var(--muted); }
+
+.table-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.data-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.data-table th, .data-table td { padding: var(--space-3) var(--space-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.data-table thead th { background: var(--green-100); color: var(--green-900); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.data-table tbody th { font-weight: 700; }
+.data-table tbody tr:last-child th, .data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table .num { text-align: right; white-space: nowrap; }
+.row-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.status { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.status-success { background: var(--success-bg); color: var(--success); }
+.status-warning { background: var(--gold-100); color: var(--soil-700); }
+.status-danger { background: var(--danger-bg); color: var(--danger); }
+.status-neutral { background: var(--cream); color: var(--muted); border: 1px solid var(--line); }
+
+.btn-danger { background: var(--danger); color: var(--white); }
+.btn-danger:hover { background: #8f1f1f; }
+
+.dialog { border: 0; border-radius: var(--radius-lg); padding: var(--space-5); max-width: min(480px, 92vw); width: 100%; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+.dialog::backdrop { background: rgba(20, 35, 25, 0.55); }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: flex-end; }
+
+@media (min-width: 640px) {
+  .toolbar { grid-template-columns: 2fr 1fr 1fr; }
+}

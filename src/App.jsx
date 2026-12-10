@@ -12,6 +12,8 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import ConfigErrorPage from './pages/ConfigErrorPage.jsx';
 import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 import FarmerDashboard from './pages/farmer/FarmerDashboard.jsx';
+import ProductsPage from './pages/farmer/ProductsPage.jsx';
+import ProductFormPage from './pages/farmer/ProductFormPage.jsx';
 import CustomerDashboard from './pages/customer/CustomerDashboard.jsx';
 
 export default function App() {
@@ -37,6 +39,9 @@ export default function App() {
           </Route>
           <Route element={<RequireRole allow={['farmer']} />}>
             <Route path="/farmer" element={<FarmerDashboard />} />
+            <Route path="/farmer/products" element={<ProductsPage />} />
+            <Route path="/farmer/products/new" element={<ProductFormPage />} />
+            <Route path="/farmer/products/:id/edit" element={<ProductFormPage />} />
           </Route>
           <Route element={<RequireRole allow={['customer']} />}>
             <Route path="/customer" element={<CustomerDashboard />} />

@@ -15,6 +15,10 @@ export const ROLE_LABEL = {
 
 export const NAV_BY_ROLE = {
   admin: [{ to: '/admin', label: 'Dashboard' }],
-  farmer: [{ to: '/farmer', label: 'Dashboard' }],
+  // end: false means the link stays highlighted on its sub-pages (for example /farmer/products/new).
+  farmer: [
+    { to: '/farmer', label: 'Dashboard' },
+    { to: '/farmer/products', label: 'Products', end: false },
+  ],
   customer: [{ to: '/customer', label: 'Dashboard' }],
 };

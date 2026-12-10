@@ -49,7 +49,7 @@ export default function AppShell() {
         </div>
         <nav className="shell-nav container" aria-label="Main navigation">
           {links.map((link) => (
-            <NavLink key={link.to} to={link.to} className={navClass} end>
+            <NavLink key={link.to} to={link.to} className={navClass} end={link.end !== false}>
               {link.label}
             </NavLink>
           ))}
