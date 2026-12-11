@@ -4,7 +4,7 @@
 // Security note: these calls run as the logged-in user. Row Level Security in the
 // database decides which rows a farmer can see or change.
 import { supabase } from './supabaseClient.js';
-import { toCorrectionArgs, toVoidArgs } from './validators.js';
+import { toAdjustmentArgs, toCorrectionArgs, toVoidArgs } from './validators.js';
 
 function unwrap({ data, error }) {
   if (error) {
@@ -80,15 +80,18 @@ export async function listMyProductsForSelect(farmerId) {
   );
 }
 
-export async function listMyHarvests(farmerId) {
-  return unwrap(
-    await supabase
-      .from('harvest_records')
-      .select(HARVEST_COLUMNS)
-      .eq('products.farmer_id', farmerId)
-      .order('harvest_date', { ascending: false })
-      .order('created_at', { ascending: false }),
-  );
+// "limit" is optional: the dashboard asks for only the newest few.
+export async function listMyHarvests(farmerId, limit) {
+  let query = supabase
+    .from('harvest_records')
+    .select(HARVEST_COLUMNS)
+    .eq('products.farmer_id', farmerId)
+    .order('harvest_date', { ascending: false })
+    .order('created_at', { ascending: false });
+  if (limit) {
+    query = query.limit(limit);
+  }
+  return unwrap(await query);
 }
 
 export async function getMyHarvest(id, farmerId) {
@@ -133,6 +136,71 @@ export async function correctHarvestQuantity(harvestId, newQuantity, reason) {
 
 export async function voidHarvest(harvestId, reason) {
   const { error } = await supabase.rpc('void_harvest', toVoidArgs(harvestId, reason));
+  if (error) {
+    throw error;
+  }
+}
+
+// ----- Inventory, stock history and manual adjustment (Batch C) -----
+// IMPORTANT: stock quantities are never written from the frontend. The only stock-changing
+// calls in this app are harvests (database trigger), the harvest RPCs, and manual_stock_adjustment.
+
+const INVENTORY_COLUMNS =
+  'product_id, quantity_available, low_stock_threshold, updated_at, products!inner(id, name, unit, category_id, farmer_id, categories(name))';
+
+export async function listMyInventory(farmerId) {
+  return unwrap(
+    await supabase.from('inventory').select(INVENTORY_COLUMNS).eq('products.farmer_id', farmerId),
+  );
+}
+
+// Updates ONLY low_stock_threshold. The payload must come from toThresholdPayload();
+// anything else (especially quantity_available) is refused here before it reaches the database.
+export async function updateLowStockThreshold(productId, payload) {
+  const keys = Object.keys(payload);
+  if (keys.length !== 1 || keys[0] !== 'low_stock_threshold') {
+    throw new Error('Only the low-stock threshold can be updated here.');
+  }
+  const data = unwrap(
+    await supabase.from('inventory').update(payload).eq('product_id', productId).select('product_id').maybeSingle(),
+  );
+  if (!data) {
+    throw new Error('Your change was not saved. The product may no longer exist.');
+  }
+  return data;
+}
+
+const MOVEMENT_COLUMNS =
+  'id, product_id, movement_type, quantity_change, harvest_id, order_id, note, created_at, products!inner(name, unit, farmer_id)';
+
+// One page of this farmer's stock movements, newest first. Returns { rows, count }.
+// "page" starts at 0. Filters are optional.
+export async function listMyStockMovements(farmerId, { productId = '', movementType = '', page = 0, pageSize = 25 } = {}) {
+  let query = supabase
+    .from('stock_movements')
+    .select(MOVEMENT_COLUMNS, { count: 'exact' })
+    .eq('products.farmer_id', farmerId)
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
+    .range(page * pageSize, page * pageSize + pageSize - 1);
+  if (productId) {
+    query = query.eq('product_id', productId);
+  }
+  if (movementType) {
+    query = query.eq('movement_type', movementType);
+  }
+  const { data, error, count } = await query;
+  if (error) {
+    throw error;
+  }
+  return { rows: data || [], count: count || 0 };
+}
+
+// The database function checks the owner, the role, the note and that stock stays at zero or more,
+// then writes a "manual_adjustment" movement. A trigger changes the inventory.
+// "values" = { productId, direction: 'add' | 'subtract', quantity, note } (see toAdjustmentArgs).
+export async function manualStockAdjustment(values) {
+  const { error } = await supabase.rpc('manual_stock_adjustment', toAdjustmentArgs(values));
   if (error) {
     throw error;
   }

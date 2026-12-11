@@ -284,3 +284,72 @@ export function toCorrectionArgs(harvestId, newQuantity, reason) {
 export function toVoidArgs(harvestId, reason) {
   return { p_harvest_id: harvestId, p_reason: reason.trim() };
 }
+
+// ----- Inventory threshold and manual stock adjustment (Batch C) -----
+
+// The low-stock threshold: zero or more, at most 2 decimal places (like numeric(12,2)).
+export function validateThreshold(text) {
+  const value = String(text).trim();
+  if (!value) {
+    return { threshold: 'Enter a threshold (0 or more).' };
+  }
+  if (!QUANTITY_PATTERN.test(value)) {
+    return { threshold: 'Use a number of 0 or more with at most 2 decimal places, for example 10 or 7.5.' };
+  }
+  return {};
+}
+
+// The ONLY column an inventory update may send. quantity_available is never included:
+// stock changes only through harvests, orders and the manual adjustment function.
+export function toThresholdPayload(text) {
+  return { low_stock_threshold: Number(String(text).trim()) };
+}
+
+export const ADJUST_DIRECTIONS = ['add', 'subtract'];
+
+// Number of characters that are not spaces, tabs or new lines.
+function countVisibleCharacters(text) {
+  return String(text).replace(/\s/g, '').length;
+}
+
+// "Add 5" -> +5 and "Subtract 5" -> -5. Returns null if the input is not valid.
+export function toSignedChange(direction, quantityText) {
+  const text = String(quantityText).trim();
+  if (!ADJUST_DIRECTIONS.includes(direction) || !QUANTITY_PATTERN.test(text) || Number(text) <= 0) {
+    return null;
+  }
+  const amount = Number(text);
+  return direction === 'subtract' ? -amount : amount;
+}
+
+// Manual adjustment form. The note needs at least 5 characters that are not spaces
+// (a little stricter than the database, which trims spaces and counts 5).
+export function validateAdjustment(values) {
+  const errors = {};
+  if (!values.productId) {
+    errors.productId = 'Choose one of your products.';
+  }
+  if (!ADJUST_DIRECTIONS.includes(values.direction)) {
+    errors.direction = 'Choose whether to add or subtract stock.';
+  }
+  const quantityError = checkQuantityText(values.quantity);
+  if (quantityError) {
+    errors.quantity = quantityError;
+  }
+  if (countVisibleCharacters(values.note) < REASON_MIN_LENGTH) {
+    errors.note = `Please type a reason with at least ${REASON_MIN_LENGTH} characters that are not spaces.`;
+  } else if (values.note.trim().length > 500) {
+    errors.note = 'Use 500 characters or fewer.';
+  }
+  return errors;
+}
+
+// Argument names exactly as verified on the live database:
+//   manual_stock_adjustment(p_product_id uuid, p_change numeric, p_note text)
+export function toAdjustmentArgs(values) {
+  return {
+    p_product_id: values.productId,
+    p_change: toSignedChange(values.direction, values.quantity),
+    p_note: values.note.trim(),
+  };
+}
