@@ -18,7 +18,8 @@ never processes money.
 | Role-based route guards (Admin / Farmer / Customer) | Built |
 | Farmer module: products, harvests, inventory, stock history, manual stock adjustment, dashboard | Built. Browser testing: see the test plans in `docs/` (`M2-TEST-PLAN.md`, `M2-BATCH-B-TEST-PLAN.md`, `M2-BATCH-C-TEST-PLAN.md`) |
 | Farmer order handling and COD confirmation | Not built yet (needs the order milestones) |
-| Customer module (marketplace, cart, checkout, orders) | Not built yet |
+| Customer marketplace browsing (search, category filter, pages, product details) | Built. Browser testing: see `docs/M3-BATCH-A-TEST-PLAN.md` |
+| Customer cart, checkout and order tracking | Not built yet |
 | Administrator module (users, categories, monitoring) | Not built yet |
 | Vercel deployment | Not done yet |
 

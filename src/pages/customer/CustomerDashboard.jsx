@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../auth/useAuth.js';
 
-// Placeholder: the real Customer dashboard is built in a later milestone.
+// Simple welcome page. The marketplace is open; the cart and orders are added in later steps.
 export default function CustomerDashboard() {
   const { profile } = useAuth();
 
@@ -14,9 +15,13 @@ export default function CustomerDashboard() {
         <h2 className="h3">You are signed in as a Customer</h2>
         <p>Browse the marketplace, fill your cart and track your orders.</p>
         <p className="muted">
-          Your Customer tools are added in the next milestones. Sign-in, role-based access and your profile are
-          already working.
+          The marketplace is open. The cart, checkout and order tracking are added in the next steps.
         </p>
+        <div>
+          <Link className="btn btn-primary" to="/customer/marketplace">
+            Browse marketplace
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -19,6 +19,7 @@ import HarvestFormPage from './pages/farmer/HarvestFormPage.jsx';
 import InventoryPage from './pages/farmer/InventoryPage.jsx';
 import StockHistoryPage from './pages/farmer/StockHistoryPage.jsx';
 import CustomerDashboard from './pages/customer/CustomerDashboard.jsx';
+import MarketplacePage from './pages/customer/MarketplacePage.jsx';
 
 export default function App() {
   if (!isSupabaseConfigured) {
@@ -54,6 +55,7 @@ export default function App() {
           </Route>
           <Route element={<RequireRole allow={['customer']} />}>
             <Route path="/customer" element={<CustomerDashboard />} />
+            <Route path="/customer/marketplace" element={<MarketplacePage />} />
           </Route>
         </Route>
       </Route>
