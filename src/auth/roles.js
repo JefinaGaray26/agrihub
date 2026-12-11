@@ -20,6 +20,8 @@ export const NAV_BY_ROLE = {
     { to: '/farmer', label: 'Dashboard' },
     { to: '/farmer/products', label: 'Products', end: false },
     { to: '/farmer/harvests', label: 'Harvests', end: false },
+    { to: '/farmer/inventory', label: 'Inventory', end: false },
+    { to: '/farmer/stock-history', label: 'Stock history', end: false },
   ],
   customer: [{ to: '/customer', label: 'Dashboard' }],
 };

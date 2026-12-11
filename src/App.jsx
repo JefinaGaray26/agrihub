@@ -16,6 +16,8 @@ import ProductsPage from './pages/farmer/ProductsPage.jsx';
 import ProductFormPage from './pages/farmer/ProductFormPage.jsx';
 import HarvestsPage from './pages/farmer/HarvestsPage.jsx';
 import HarvestFormPage from './pages/farmer/HarvestFormPage.jsx';
+import InventoryPage from './pages/farmer/InventoryPage.jsx';
+import StockHistoryPage from './pages/farmer/StockHistoryPage.jsx';
 import CustomerDashboard from './pages/customer/CustomerDashboard.jsx';
 
 export default function App() {
@@ -47,6 +49,8 @@ export default function App() {
             <Route path="/farmer/harvests" element={<HarvestsPage />} />
             <Route path="/farmer/harvests/new" element={<HarvestFormPage />} />
             <Route path="/farmer/harvests/:id/edit" element={<HarvestFormPage />} />
+            <Route path="/farmer/inventory" element={<InventoryPage />} />
+            <Route path="/farmer/stock-history" element={<StockHistoryPage />} />
           </Route>
           <Route element={<RequireRole allow={['customer']} />}>
             <Route path="/customer" element={<CustomerDashboard />} />
