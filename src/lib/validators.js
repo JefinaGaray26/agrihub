@@ -119,3 +119,168 @@ export function toProductPayload(values) {
     is_listed: Boolean(values.isListed),
   };
 }
+
+// ----- Harvest forms (Farmer module, Batch B) -----
+
+// Must match the CHECK rule on harvest_records.quality_grade in the database.
+export const HARVEST_GRADES = ['A', 'B', 'C'];
+
+// The reason typed for a correction or a void must have at least this many characters
+// (the database function checks the same rule after trimming spaces).
+export const REASON_MIN_LENGTH = 5;
+
+// Up to 10 digits before the point and 2 after it, like numeric(12,2).
+const QUANTITY_PATTERN = /^\d{1,10}(\.\d{1,2})?$/;
+
+// Today's date in the user's own time zone, as "YYYY-MM-DD".
+export function todayLocalDate(now = new Date()) {
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+// True for a real calendar date written as YYYY-MM-DD (so 2026-02-30 is rejected).
+function isRealDate(text) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!match) {
+    return false;
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(year, month - 1, day);
+  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+}
+
+// Shared checks for the three fields that can be edited after a harvest exists.
+function checkHarvestDetails(values, today, errors) {
+  const date = values.harvestDate.trim();
+  if (!date) {
+    errors.harvestDate = 'Enter the harvest date.';
+  } else if (!isRealDate(date)) {
+    errors.harvestDate = 'Enter a valid date.';
+  } else if (date > today) {
+    // ISO dates (YYYY-MM-DD) sort correctly as plain text.
+    errors.harvestDate = 'The harvest date cannot be in the future.';
+  }
+  const location = values.location.trim();
+  if (!location) {
+    errors.location = 'Enter the harvest location.';
+  } else if (location.length > 200) {
+    errors.location = 'Use 200 characters or fewer.';
+  }
+  if (!HARVEST_GRADES.includes(values.qualityGrade)) {
+    errors.qualityGrade = 'Choose a quality grade (A, B or C).';
+  }
+  if (values.notes.trim().length > 500) {
+    errors.notes = 'Use 500 characters or fewer.';
+  }
+}
+
+// A quantity typed as text: positive, at most 2 decimals. Returns an error message or ''.
+function checkQuantityText(text) {
+  const value = text.trim();
+  if (!value) {
+    return 'Enter the quantity.';
+  }
+  if (!QUANTITY_PATTERN.test(value)) {
+    return 'Use a number with at most 2 decimal places, for example 12.5.';
+  }
+  if (Number(value) <= 0) {
+    return 'The quantity must be greater than zero.';
+  }
+  return '';
+}
+
+// "Record harvest" form. Product, date, quantity, location and grade are all required.
+export function validateHarvest(values, today = todayLocalDate()) {
+  const errors = {};
+  if (!values.productId) {
+    errors.productId = 'Choose one of your products.';
+  }
+  const quantityError = checkQuantityText(values.quantity);
+  if (quantityError) {
+    errors.quantity = quantityError;
+  }
+  checkHarvestDetails(values, today, errors);
+  return errors;
+}
+
+// "Edit details" form: only date, location, grade and notes (the columns the database allows).
+export function validateHarvestDetails(values, today = todayLocalDate()) {
+  const errors = {};
+  checkHarvestDetails(values, today, errors);
+  return errors;
+}
+
+function checkReason(text) {
+  return text.trim().length < REASON_MIN_LENGTH
+    ? `Please type a reason of at least ${REASON_MIN_LENGTH} characters.`
+    : '';
+}
+
+// "Correct quantity" dialog. currentQuantity is the harvest's present quantity.
+export function validateCorrection(values, currentQuantity) {
+  const errors = {};
+  const quantityError = checkQuantityText(values.newQuantity);
+  if (quantityError) {
+    errors.newQuantity = quantityError;
+  } else if (Number(values.newQuantity.trim()) === Number(currentQuantity)) {
+    errors.newQuantity = 'The new quantity is the same as the current quantity.';
+  }
+  const reasonError = checkReason(values.reason);
+  if (reasonError) {
+    errors.reason = reasonError;
+  }
+  return errors;
+}
+
+// "Void harvest" dialog.
+export function validateVoidReason(values) {
+  const errors = {};
+  const reasonError = checkReason(values.reason);
+  if (reasonError) {
+    errors.reason = reasonError;
+  }
+  return errors;
+}
+
+// The columns sent when a harvest is recorded. status and every void column are NOT here:
+// the database sets them. Stock is NOT here either: a database trigger adds it to inventory.
+export function toHarvestPayload(values) {
+  return {
+    product_id: values.productId,
+    harvest_date: values.harvestDate.trim(),
+    quantity: Number(values.quantity.trim()),
+    location: values.location.trim(),
+    quality_grade: values.qualityGrade,
+    notes: values.notes.trim() || null,
+  };
+}
+
+// The ONLY columns an ordinary edit may send (these are the four the database allows).
+// quantity, product_id, status and void columns are never included.
+export function toHarvestDetailsPayload(values) {
+  return {
+    harvest_date: values.harvestDate.trim(),
+    location: values.location.trim(),
+    quality_grade: values.qualityGrade,
+    notes: values.notes.trim() || null,
+  };
+}
+
+// Argument names exactly as verified on the live database:
+//   correct_harvest_quantity(p_harvest_id uuid, p_new_quantity numeric, p_reason text)
+export function toCorrectionArgs(harvestId, newQuantity, reason) {
+  return {
+    p_harvest_id: harvestId,
+    p_new_quantity: Number(String(newQuantity).trim()),
+    p_reason: reason.trim(),
+  };
+}
+
+//   void_harvest(p_harvest_id uuid, p_reason text)
+export function toVoidArgs(harvestId, reason) {
+  return { p_harvest_id: harvestId, p_reason: reason.trim() };
+}

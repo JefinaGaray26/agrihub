@@ -4,6 +4,7 @@
 // Security note: these calls run as the logged-in user. Row Level Security in the
 // database decides which rows a farmer can see or change.
 import { supabase } from './supabaseClient.js';
+import { toCorrectionArgs, toVoidArgs } from './validators.js';
 
 function unwrap({ data, error }) {
   if (error) {
@@ -63,5 +64,76 @@ export async function deleteProduct(id) {
   const rows = unwrap(await supabase.from('products').delete().eq('id', id).select('id'));
   if (!rows || rows.length === 0) {
     throw new Error('The product was not deleted. It may no longer exist.');
+  }
+}
+
+// ----- Harvests (Batch B) -----
+// "products!inner" joins each harvest to its product, and the filter on products.farmer_id
+// keeps only this farmer's harvests (Row Level Security enforces the same rule in the database).
+const HARVEST_COLUMNS =
+  'id, product_id, harvest_date, quantity, location, quality_grade, notes, status, voided_at, void_reason, created_at, products!inner(name, unit, farmer_id)';
+
+// The farmer's own products, for the product dropdown on the harvest form.
+export async function listMyProductsForSelect(farmerId) {
+  return unwrap(
+    await supabase.from('products').select('id, name, unit').eq('farmer_id', farmerId).order('name'),
+  );
+}
+
+export async function listMyHarvests(farmerId) {
+  return unwrap(
+    await supabase
+      .from('harvest_records')
+      .select(HARVEST_COLUMNS)
+      .eq('products.farmer_id', farmerId)
+      .order('harvest_date', { ascending: false })
+      .order('created_at', { ascending: false }),
+  );
+}
+
+export async function getMyHarvest(id, farmerId) {
+  return unwrap(
+    await supabase
+      .from('harvest_records')
+      .select(HARVEST_COLUMNS)
+      .eq('id', id)
+      .eq('products.farmer_id', farmerId)
+      .maybeSingle(),
+  );
+}
+
+// A database trigger writes the "harvest_in" stock movement and raises the stock.
+// This function never touches inventory or stock_movements.
+export async function createHarvest(payload) {
+  return unwrap(await supabase.from('harvest_records').insert(payload).select('id').single());
+}
+
+// Only date, location, grade and notes (see toHarvestDetailsPayload).
+export async function updateHarvestDetails(id, payload) {
+  const data = unwrap(
+    await supabase.from('harvest_records').update(payload).eq('id', id).select('id').maybeSingle(),
+  );
+  if (!data) {
+    throw new Error('Your changes were not saved. The harvest may no longer exist.');
+  }
+  return data;
+}
+
+// The database function checks ownership, status, the reason and the stock, then writes the ledger.
+// Any error it raises is thrown here, so the caller can show the real message.
+export async function correctHarvestQuantity(harvestId, newQuantity, reason) {
+  const { error } = await supabase.rpc(
+    'correct_harvest_quantity',
+    toCorrectionArgs(harvestId, newQuantity, reason),
+  );
+  if (error) {
+    throw error;
+  }
+}
+
+export async function voidHarvest(harvestId, reason) {
+  const { error } = await supabase.rpc('void_harvest', toVoidArgs(harvestId, reason));
+  if (error) {
+    throw error;
   }
 }

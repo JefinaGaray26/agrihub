@@ -162,3 +162,8 @@
 @media (min-width: 640px) {
   .toolbar { grid-template-columns: 2fr 1fr 1fr; }
 }
+
+/* ---------- Farmer module: harvests (Batch B) ---------- */
+@media (min-width: 640px) {
+  .toolbar.toolbar-two { grid-template-columns: 1fr 1fr; }
+}
