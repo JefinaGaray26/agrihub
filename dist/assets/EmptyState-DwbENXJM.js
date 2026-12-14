@@ -1,0 +1,1 @@
+import{S as e}from"./index-g-b680RP.js";var t=e();function n({title:e,children:n,action:r}){return(0,t.jsxs)(`div`,{className:`empty-state card`,children:[(0,t.jsx)(`h2`,{className:`h3`,children:e}),n&&(0,t.jsx)(`p`,{className:`muted`,children:n}),r&&(0,t.jsx)(`div`,{children:r})]})}export{n as t};

@@ -1,0 +1,1 @@
+import{S as e}from"./index-g-b680RP.js";var t=e();function n({label:e=`Loading…`}){return(0,t.jsxs)(`div`,{className:`inline-loader`,role:`status`,"aria-live":`polite`,children:[(0,t.jsx)(`span`,{className:`spinner`,"aria-hidden":`true`}),(0,t.jsx)(`span`,{className:`muted`,children:e})]})}export{n as t};

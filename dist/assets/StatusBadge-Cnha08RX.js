@@ -1,0 +1,1 @@
+import{S as e}from"./index-g-b680RP.js";var t=e();function n({kind:e=`neutral`,children:n}){return(0,t.jsx)(`span`,{className:`status status-${e}`,children:n})}export{n as t};

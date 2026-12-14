@@ -1,0 +1,1 @@
+import{M as e,j as t,t as n}from"./index-g-b680RP.js";var r=e(t(),1);function i(){let e=(0,r.useContext)(n);if(!e)throw Error(`useCart must be used inside <CartProvider>.`);return e}export{i as t};

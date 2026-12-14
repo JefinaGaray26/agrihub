@@ -1,0 +1,1 @@
+import{S as e}from"./index-g-b680RP.js";var t=e();function n({kind:e=`error`,children:n}){return(0,t.jsx)(`div`,{className:`alert alert-${e}`,role:e===`error`?`alert`:`status`,children:n})}export{n as t};
