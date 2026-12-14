@@ -89,6 +89,24 @@ export default function AuthProvider({ children }) {
     (email, password) => supabase.auth.signInWithPassword({ email: email.trim(), password }),
     [],
   );
+  const signInWithGoogle = useCallback(() => {
+  return supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: `${window.location.origin}/login`,
+    },
+  });
+}, []);
+
+// FACEBOOK SIGN-IN
+const signInWithFacebook = useCallback(() => {
+  return supabase.auth.signInWithOAuth({
+    provider: 'facebook',
+    options: {
+      redirectTo: `${window.location.origin}/login?facebook_confirmation=1`,
+    },
+  });
+}, []);
 
   // The signup trigger in the database reads these values. It only accepts "farmer" or "customer";
   // anything else (including "admin") becomes "customer" on the server.
@@ -115,18 +133,32 @@ export default function AuthProvider({ children }) {
   const profileError = userId && profileState.userId === userId ? profileState.error : '';
 
   const value = useMemo(
-    () => ({
-      session,
-      profile,
-      profileError,
-      loading: !sessionReady || !profileReady,
-      signIn,
-      signUp,
-      signOut,
-      refreshProfile,
-    }),
-    [session, profile, profileError, sessionReady, profileReady, signIn, signUp, signOut, refreshProfile],
-  );
+  () => ({
+    session,
+    profile,
+    profileError,
+    loading: !sessionReady || !profileReady,
+    signIn,
+    signInWithGoogle,
+    signInWithFacebook,
+    signUp,
+    signOut,
+    refreshProfile,
+  }),
+  [
+    session,
+    profile,
+    profileError,
+    sessionReady,
+    profileReady,
+    signIn,
+    signInWithGoogle,
+    signInWithFacebook,
+    signUp,
+    signOut,
+    refreshProfile,
+  ],
+);
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

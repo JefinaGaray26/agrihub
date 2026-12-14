@@ -1,15 +1,18 @@
-import { useState } from 'react';
+
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../auth/useAuth.js';
 import Alert from '../../components/Alert.jsx';
 import EmptyState from '../../components/EmptyState.jsx';
 import FormField from '../../components/FormField.jsx';
 import InlineLoader from '../../components/InlineLoader.jsx';
+import { ProductFormModal } from './ProductFormPage.jsx';
 import { friendlyDbError } from '../../lib/dbErrors.js';
 import {
   createHarvest,
   firstOf,
   getMyHarvest,
+  listCategories,
   listMyProductsForSelect,
   updateHarvestDetails,
 } from '../../lib/farmerData.js';
@@ -24,7 +27,7 @@ import {
   validateHarvestDetails,
 } from '../../lib/validators.js';
 
-// One page for "Record harvest" (/farmer/harvests/new) and "Edit details" (/farmer/harvests/:id/edit).
+// Existing route support: Record Harvest and Edit Harvest.
 export default function HarvestFormPage() {
   const { id } = useParams();
   const { profile } = useAuth();
@@ -44,32 +47,29 @@ export default function HarvestFormPage() {
     </Link>
   );
 
-  if (loading && !data) {
-    return <InlineLoader label="Loading…" />;
-  }
+  if (loading && !data) return <InlineLoader label="Loading…" />;
+
   if (error) {
     return (
       <div className="stack">
         <Alert kind="error">{error}</Alert>
-        <div>
-          <button type="button" className="btn btn-ghost" onClick={reload}>
-            Try again
-          </button>
-        </div>
+        <button type="button" className="btn btn-ghost" onClick={reload}>
+          Try again
+        </button>
       </div>
     );
   }
-  if (!data) {
-    return null;
-  }
+
+  if (!data) return null;
+
   if (isEdit && !data.harvest) {
-    // Wrong id, or the harvest belongs to someone else (the database hides it).
     return (
       <EmptyState title="Harvest not found" action={backLink}>
         This harvest does not exist or is not yours.
       </EmptyState>
     );
   }
+
   if (isEdit && data.harvest.status !== 'active') {
     return (
       <EmptyState title="This harvest is voided" action={backLink}>
@@ -77,25 +77,214 @@ export default function HarvestFormPage() {
       </EmptyState>
     );
   }
+
   if (!isEdit && data.products.length === 0) {
     return (
       <EmptyState
         title="Add a product first"
-        action={
-          <Link className="btn btn-primary" to="/farmer/products/new">
-            Add product
-          </Link>
-        }
+        action={backLink}
       >
-        A harvest is recorded for one of your products, and you do not have any yet.
+        Go to My Products to add a product before recording a harvest.
       </EmptyState>
     );
   }
 
-  return <HarvestForm key={id || 'new'} products={data.products} harvest={data.harvest} />;
+  return (
+    <HarvestForm
+      key={id || 'new'}
+      products={data.products}
+      harvest={data.harvest}
+    />
+  );
 }
 
-function HarvestForm({ products, harvest }) {
+// Reusable modal for the Harvests page.
+// Products are refreshed after adding a product.
+export function HarvestFormModal({ products = [], onClose, onSaved }) {
+  const { profile } = useAuth();
+
+  const [currentProducts, setCurrentProducts] = useState(products);
+  const [showProductModal, setShowProductModal] = useState(false);
+  const [categories, setCategories] = useState([]);
+  const [loadingCategories, setLoadingCategories] = useState(false);
+  const [categoryError, setCategoryError] = useState('');
+  const [productNotice, setProductNotice] = useState('');
+
+  useEffect(() => {
+    setCurrentProducts(products);
+  }, [products]);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        if (showProductModal) {
+          setShowProductModal(false);
+        } else {
+          onClose?.();
+        }
+      }
+    }
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onClose, showProductModal]);
+
+  
+async function openProductModal() {
+  console.log('1. ADD PRODUCT BUTTON CLICKED');
+
+  setCategoryError('');
+  setProductNotice('');
+  setLoadingCategories(true);
+
+  try {
+    console.log('2. Loading categories...');
+
+    const result = await listCategories();
+
+    console.log('3. Categories result:', result);
+
+    setCategories(result || []);
+    setShowProductModal(true);
+
+    console.log('4. Modal should now be visible');
+  } catch (err) {
+    console.error('ADD PRODUCT MODAL ERROR:', err);
+
+    setCategoryError(
+      friendlyDbError(err, 'load-categories')
+    );
+  } finally {
+    setLoadingCategories(false);
+  }
+}
+
+
+  async function handleProductSaved(result) {
+    setShowProductModal(false);
+
+    try {
+      const refreshedProducts = await listMyProductsForSelect(profile.id);
+      setCurrentProducts(refreshedProducts || []);
+      setProductNotice(
+        `${result.name} was added. You can now select it below.`
+      );
+    } catch (err) {
+      setProductNotice(
+        'Product saved, but the product list could not refresh. Please close and reopen Record Harvest.'
+      );
+    }
+  }
+
+  return (
+    <>
+      <div
+        className="harvest-modal-overlay"
+        onMouseDown={(event) => {
+          if (event.target === event.currentTarget) onClose?.();
+        }}
+      >
+        <section
+          className="harvest-modal-card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="harvest-modal-title"
+        >
+          <div className="harvest-modal-heading">
+            <div>
+              <p className="eyebrow">Farmer</p>
+              <h2 id="harvest-modal-title">Record harvest</h2>
+              <p>Enter the details of your newly harvested product.</p>
+            </div>
+            <button
+              type="button"
+              className="harvest-modal-close"
+              onClick={onClose}
+              aria-label="Close"
+            >
+              ×
+            </button>
+          </div>
+
+          {categoryError && (
+            <div className="harvest-product-notice">
+              <Alert kind="error">{categoryError}</Alert>
+            </div>
+          )}
+
+          {productNotice && (
+            <div className="harvest-product-notice">
+              <Alert kind="success">{productNotice}</Alert>
+            </div>
+          )}
+
+          {currentProducts.length === 0 ? (
+            <EmptyState
+              title="No products available"
+              action={
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={openProductModal}
+                  disabled={loadingCategories}
+                >
+                  {loadingCategories ? 'Loading categories…' : '＋ Add product'}
+                </button>
+              }
+            >
+              Add your first product to this farm before recording a harvest.
+            </EmptyState>
+          ) : (
+            <>
+              <HarvestForm
+                products={currentProducts}
+                onCancel={onClose}
+                onSuccess={onSaved}
+                isModal
+              />
+
+              <div className="harvest-add-product-row">
+                <span>Need to record another product?</span>
+                <button
+                  type="button"
+                  className="harvest-add-product-button"
+                  onClick={openProductModal}
+                  disabled={loadingCategories}
+                >
+                  {loadingCategories ? 'Loading…' : '+ Add product'}
+                </button>
+              </div>
+            </>
+          )}
+        </section>
+      </div>
+
+      {showProductModal && (
+        <ProductFormModal
+          categories={categories}
+          product={null}
+          onClose={() => setShowProductModal(false)}
+          onSaved={handleProductSaved}
+        />
+      )}
+    </>
+  );
+}
+
+function HarvestForm({
+  products,
+  harvest,
+  onCancel,
+  onSuccess,
+  isModal = false,
+}) {
   const navigate = useNavigate();
   const isEdit = Boolean(harvest);
   const today = todayLocalDate();
@@ -105,10 +294,10 @@ function HarvestForm({ products, harvest }) {
     harvestDate: harvest ? harvest.harvest_date : today,
     quantity: '',
     location: harvest ? harvest.location : '',
-    // No default grade: the farmer must choose one.
     qualityGrade: harvest ? harvest.quality_grade : '',
-    notes: harvest && harvest.notes ? harvest.notes : '',
+    notes: harvest?.notes || '',
   });
+
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -124,25 +313,47 @@ function HarvestForm({ products, harvest }) {
     event.preventDefault();
     setFormError('');
 
-    const found = isEdit ? validateHarvestDetails(values) : validateHarvest(values);
+    const found = isEdit
+      ? validateHarvestDetails(values)
+      : validateHarvest(values);
+
     setErrors(found);
-    if (Object.keys(found).length > 0) {
-      return;
-    }
+    if (Object.keys(found).length > 0) return;
 
     setSaving(true);
+
     try {
       if (isEdit) {
-        await updateHarvestDetails(harvest.id, toHarvestDetailsPayload(values));
-        navigate('/farmer/harvests', { state: { flash: 'Harvest details updated.' } });
+        await updateHarvestDetails(
+          harvest.id,
+          toHarvestDetailsPayload(values)
+        );
+
+        if (onSuccess) {
+          onSuccess('Harvest details updated.');
+        } else {
+          navigate('/farmer/harvests', {
+            state: { flash: 'Harvest details updated.' },
+          });
+        }
       } else {
         await createHarvest(toHarvestPayload(values));
-        const product = products.find((item) => item.id === values.productId);
-        navigate('/farmer/harvests', {
-          state: {
-            flash: `Harvest recorded${product ? ` for ${product.name}` : ''}. The database adds this quantity to your stock automatically.`,
-          },
-        });
+
+        const product = products.find(
+          (item) => item.id === values.productId
+        );
+
+        const message = `Harvest recorded${
+          product ? ` for ${product.name}` : ''
+        }. The database adds this quantity to your stock automatically.`;
+
+        if (onSuccess) {
+          onSuccess(message);
+        } else {
+          navigate('/farmer/harvests', {
+            state: { flash: message },
+          });
+        }
       }
     } catch (err) {
       setFormError(friendlyDbError(err));
@@ -153,13 +364,21 @@ function HarvestForm({ products, harvest }) {
   const harvestProduct = harvest ? firstOf(harvest.products) : null;
 
   return (
-    <div className="stack-lg">
-      <div>
-        <p className="eyebrow">Farmer</p>
-        <h1 className="h1">{isEdit ? 'Edit harvest details' : 'Record harvest'}</h1>
-      </div>
+    <div className={isModal ? 'harvest-modal-content' : 'stack-lg'}>
+      {!isModal && (
+        <div>
+          <p className="eyebrow">Farmer</p>
+          <h1 className="h1">
+            {isEdit ? 'Edit harvest details' : 'Record harvest'}
+          </h1>
+        </div>
+      )}
 
-      <form className="card card-form stack" onSubmit={handleSubmit} noValidate>
+      <form
+        className="card card-form stack harvest-form"
+        onSubmit={handleSubmit}
+        noValidate
+      >
         {formError && <Alert kind="error">{formError}</Alert>}
 
         {isEdit ? (
@@ -171,12 +390,18 @@ function HarvestForm({ products, harvest }) {
               </div>
               <div>
                 <dt>Quantity</dt>
-                <dd>{formatQuantity(harvest.quantity, harvestProduct ? harvestProduct.unit : '')}</dd>
+                <dd>
+                  {formatQuantity(
+                    harvest.quantity,
+                    harvestProduct ? harvestProduct.unit : ''
+                  )}
+                </dd>
               </div>
             </dl>
             <p className="muted">
-              The product and quantity cannot be edited here. To change the quantity, use <strong>Correct quantity</strong>{' '}
-              on the harvest list.
+              The product and quantity cannot be edited here. To change
+              the quantity, use <strong>Correct quantity</strong> on the
+              harvest list.
             </p>
           </>
         ) : (
@@ -197,6 +422,7 @@ function HarvestForm({ products, harvest }) {
                 </option>
               ))}
             </FormField>
+
             <FormField
               id="quantity"
               label="Quantity harvested"
@@ -222,6 +448,7 @@ function HarvestForm({ products, harvest }) {
           hint="Today or an earlier date."
           required
         />
+
         <FormField
           id="location"
           label="Harvest location"
@@ -232,6 +459,7 @@ function HarvestForm({ products, harvest }) {
           hint="For example the field or plot name."
           required
         />
+
         <FormField
           id="qualityGrade"
           label="Quality grade"
@@ -248,6 +476,7 @@ function HarvestForm({ products, harvest }) {
             </option>
           ))}
         </FormField>
+
         <FormField
           id="notes"
           label="Notes (optional)"
@@ -259,13 +488,29 @@ function HarvestForm({ products, harvest }) {
           maxLength={500}
         />
 
-        <div className="form-actions">
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+        <div className="form-actions harvest-form-actions">
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={saving}
+          >
             {saving ? 'Saving…' : isEdit ? 'Save changes' : 'Record harvest'}
           </button>
-          <Link className="btn btn-ghost" to="/farmer/harvests">
-            Cancel
-          </Link>
+
+          {onCancel ? (
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={onCancel}
+              disabled={saving}
+            >
+              Cancel
+            </button>
+          ) : (
+            <Link className="btn btn-ghost" to="/farmer/harvests">
+              Cancel
+            </Link>
+          )}
         </div>
       </form>
     </div>

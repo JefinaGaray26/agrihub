@@ -1,0 +1,1079 @@
+
+/* =========================================
+   AGRIHUB — PREMIUM CRIMSON REGISTER
+   Stable Left Panel • Responsive • Compact
+   ========================================= */
+
+.register-page {
+  --reg-bg: #0c0307;
+  --reg-panel: #19070e;
+  --reg-panel-light: #230b13;
+  --reg-red: #a52a3a;
+  --reg-red-bright: #c33b4d;
+  --reg-text: #fff4f1;
+  --reg-muted: #bda9ac;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  isolation: isolate;
+  color: var(--reg-text);
+  background:
+    radial-gradient(
+      ellipse at 75% 30%,
+      rgba(111, 20, 39, .17),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      #0c0307,
+      #16070d 55%,
+      #210910
+    );
+}
+
+.register-page *,
+.register-page *::before,
+.register-page *::after {
+  box-sizing: border-box;
+}
+
+.register-background-glow {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.register-glow-one {
+  width: 350px;
+  height: 350px;
+  top: -120px;
+  left: -130px;
+  background: rgba(165, 42, 58, .15);
+}
+
+.register-glow-two {
+  width: 380px;
+  height: 380px;
+  right: -180px;
+  bottom: -130px;
+  background: rgba(139, 38, 53, .18);
+}
+
+/* =========================================
+   MAIN DESKTOP LAYOUT
+   ========================================= */
+
+.register-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(420px, .9fr);
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: start;
+  width: min(1200px, calc(100% - 48px));
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: 24px;
+}
+
+/* =========================================
+   LEFT INTRO
+   Independent from the form card height
+   ========================================= */
+
+.register-intro {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 100%;
+  min-width: 0;
+  height: calc(100svh - 48px);
+  min-height: 540px;
+}
+
+.register-brand {
+  display: inline-flex;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.register-brand .logo,
+.register-brand .logo-word {
+  color: #fff;
+}
+
+.register-brand .logo-word strong {
+  color: #c75a62;
+}
+
+.register-intro-content {
+  width: 100%;
+  max-width: 510px;
+  margin-block: 20px;
+}
+
+.register-kicker,
+.register-card-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d98b91;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.register-kicker-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #c33b4d;
+  box-shadow: 0 0 14px #c33b4d;
+}
+
+.register-intro h1 {
+  margin: 16px 0 12px;
+  color: #fff;
+  font-size: clamp(2.4rem, 4.2vw, 4rem);
+  line-height: 1.07;
+  letter-spacing: -.055em;
+  font-weight: 800;
+}
+
+.register-intro h1 span {
+  display: block;
+  color: transparent;
+  background: linear-gradient(100deg, #c75a62, #e49a91);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.register-intro-content > p {
+  max-width: 470px;
+  color: var(--reg-muted);
+  font-size: .94rem;
+  line-height: 1.65;
+}
+
+.register-benefits {
+  display: grid;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.register-benefit {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.register-benefit-icon {
+  display: grid;
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  border: 1px solid rgba(195, 59, 77, .35);
+  border-radius: 12px;
+  background: rgba(165, 42, 58, .13);
+  color: #e49a91;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.register-benefit strong,
+.register-benefit small {
+  display: block;
+}
+
+.register-benefit strong {
+  color: #fff0ed;
+  font-size: .94rem;
+}
+
+.register-benefit small {
+  margin-top: 4px;
+  color: #a99296;
+  font-size: .83rem;
+}
+
+.register-intro-footer {
+  color: #896a72;
+  font-size: .69rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+/* =========================================
+   RIGHT FORM SECTION
+   ========================================= */
+
+.register-form-section {
+  display: flex;
+  justify-content: center;
+  align-self: start;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(20px, 2.2vw, 29px);
+
+  border: 1px solid rgba(255, 255, 255, .11);
+  border-radius: 21px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(39, 13, 23, .97),
+    rgba(18, 6, 12, .98)
+  );
+
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, .42),
+    0 0 55px rgba(139, 38, 53, .12);
+}
+
+.register-card-heading {
+  margin-bottom: 17px;
+}
+
+.register-card-heading h2 {
+  margin: 8px 0 5px;
+  color: #fff;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.register-card-heading p {
+  margin: 0;
+  color: var(--reg-muted);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   FORM STRUCTURE
+   ========================================= */
+
+.register-form {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.register-role-picker {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.register-role-picker legend {
+  margin-bottom: 8px;
+  color: #f7e7e5;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.register-role-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.register-role-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+  min-height: 62px;
+  padding: 10px;
+
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .025);
+
+  cursor: pointer;
+  transition:
+    border-color .2s,
+    background .2s,
+    box-shadow .2s;
+}
+
+.register-role-option:hover {
+  border-color: rgba(195, 59, 77, .55);
+}
+
+.register-role-option.selected {
+  border-color: #b33a4d;
+  background: rgba(165, 42, 58, .15);
+  box-shadow: inset 0 0 20px rgba(165, 42, 58, .07);
+}
+
+.register-role-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.register-role-option:focus-within {
+  outline: 2px solid #d66a76;
+  outline-offset: 3px;
+}
+
+.register-role-icon {
+  flex: 0 0 auto;
+  font-size: 1.3rem;
+}
+
+.register-role-copy {
+  min-width: 0;
+}
+
+.register-role-copy strong,
+.register-role-copy small {
+  display: block;
+}
+
+.register-role-copy strong {
+  color: #fff;
+  font-size: .88rem;
+}
+
+.register-role-copy small {
+  margin-top: 3px;
+  color: #bda9ac;
+  font-size: .72rem;
+}
+
+.register-role-check {
+  display: none;
+  margin-left: auto;
+  color: #e49a91;
+  font-weight: 800;
+}
+
+.register-role-option.selected .register-role-check {
+  display: block;
+}
+
+/* =========================================
+   INPUT FIELDS
+   ========================================= */
+
+.register-fields {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+}
+
+.register-card .field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.register-card .field label {
+  color: #f3e4e3;
+  font-size: .81rem;
+}
+
+.register-card .field input,
+.register-card .field select,
+.register-card .field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 11px;
+
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 10px;
+
+  background: rgba(8, 3, 6, .65);
+  color: #fff4f1;
+
+  font: inherit;
+  font-size: .86rem;
+
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.register-card .field select {
+  color-scheme: dark;
+}
+
+.register-card .field input::placeholder,
+.register-card .field textarea::placeholder {
+  color: #806d72;
+}
+
+.register-card .field input:focus,
+.register-card .field select:focus,
+.register-card .field textarea:focus {
+  border-color: #b33a4d;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(179, 58, 77, .14);
+}
+
+.register-card .field .field-hint {
+  color: #ad989d;
+  font-size: .75rem;
+}
+
+.register-card .field .field-error {
+  color: #ff8c96;
+  font-size: .78rem;
+}
+
+.register-card .field .req {
+  color: #e87984;
+}
+
+/* =========================================
+   FARM INFORMATION
+   ========================================= */
+
+.register-farm-section {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px;
+
+  border: 1px dashed rgba(195, 59, 77, .45);
+  border-radius: 14px;
+
+  background: rgba(165, 42, 58, .075);
+}
+
+.register-farm-section.is-hidden {
+  display: none;
+}
+
+.register-farm-section.is-visible {
+  display: grid;
+  animation: farmReveal .2s ease-out;
+}
+
+.register-farm-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.register-farm-heading > span {
+  flex: 0 0 auto;
+  font-size: 1.25rem;
+}
+
+.register-farm-heading strong,
+.register-farm-heading small {
+  display: block;
+}
+
+.register-farm-heading strong {
+  color: #fff;
+  font-size: .9rem;
+}
+
+.register-farm-heading small {
+  margin-top: 3px;
+  color: #bda9ac;
+  font-size: .78rem;
+}
+
+@keyframes farmReveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   SUBMIT BUTTON
+   ========================================= */
+
+.register-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 45px;
+  padding: 10px 15px;
+
+  border: 0;
+  border-radius: 11px;
+
+  background: linear-gradient(110deg, #a52a3a, #701528);
+  box-shadow: 0 8px 25px rgba(165, 42, 58, .23);
+
+  color: #fff;
+  font: inherit;
+  font-size: .94rem;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+.register-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(110deg, #c33b4d, #831b32);
+  box-shadow: 0 10px 30px rgba(165, 42, 58, .38);
+}
+
+.register-submit:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.register-submit span {
+  font-size: 1.2rem;
+}
+
+/* =========================================
+   FOOTER LINKS
+   ========================================= */
+
+.register-login {
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, .09);
+  text-align: center;
+}
+
+.register-login p {
+  margin: 0;
+  color: #bda9ac;
+  font-size: .88rem;
+}
+
+.register-login a {
+  color: #e49a91;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.register-login a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.register-home {
+  display: block;
+  margin-top: 12px;
+  color: #9f858b;
+  font-size: .82rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.register-home:hover {
+  color: #fff;
+}
+
+.register-card .alert {
+  margin-bottom: 14px;
+}
+
+/* =========================================
+   COMPACT LAPTOP / SHORT DESKTOP
+   ========================================= */
+
+@media (min-width: 951px) and (max-height: 850px) {
+  .register-layout {
+    padding-block: 16px;
+    gap: 28px;
+  }
+
+  .register-intro {
+    top: 16px;
+    height: calc(100svh - 32px);
+    min-height: 500px;
+  }
+
+  .register-intro-content {
+    margin-block: 15px;
+  }
+
+  .register-intro h1 {
+    font-size: clamp(2.1rem, 3.7vw, 3.3rem);
+  }
+
+  .register-benefits {
+    gap: 11px;
+    margin-top: 17px;
+  }
+
+  .register-card {
+    padding: 19px 23px;
+  }
+
+  .register-card-heading {
+    margin-bottom: 12px;
+  }
+
+  .register-form {
+    gap: 10px;
+  }
+
+  .register-fields {
+    gap: 8px;
+  }
+
+  .register-farm-section {
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .register-login {
+    margin-top: 11px;
+    padding-top: 10px;
+  }
+
+  .register-home {
+    margin-top: 8px;
+  }
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 950px) {
+  .register-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+
+    width: min(620px, calc(100% - 40px));
+    min-height: 100svh;
+    padding-block: 25px 35px;
+  }
+
+  .register-intro {
+    position: relative;
+    top: auto;
+    align-self: auto;
+
+    height: auto;
+    min-height: 0;
+  }
+
+  .register-intro-content {
+    margin-block: 25px 10px;
+  }
+
+  .register-intro h1 {
+    max-width: 600px;
+    font-size: clamp(2.3rem, 6vw, 3.5rem);
+  }
+
+  .register-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .register-intro-footer {
+    display: none;
+  }
+
+  .register-form-section {
+    justify-content: stretch;
+  }
+
+  .register-card {
+    max-width: none;
+  }
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 520px) {
+  .register-layout {
+    width: calc(100% - 28px);
+    padding-block: 20px 28px;
+    gap: 20px;
+  }
+
+  .register-intro-content {
+    margin-block: 20px 10px;
+  }
+
+  .register-intro h1 {
+    font-size: clamp(2.1rem, 10vw, 2.65rem);
+  }
+
+  .register-intro-content > p {
+    font-size: .9rem;
+  }
+
+  .register-benefits {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .register-card {
+    padding: 19px 16px;
+    border-radius: 19px;
+  }
+
+  .register-card-heading h2 {
+    font-size: 1.6rem;
+  }
+
+  .register-role-options {
+    grid-template-columns: 1fr;
+  }
+
+  .register-role-option {
+    min-height: 58px;
+  }
+}
+
+/* =========================================
+   EXTRA SHORT SCREENS
+   ========================================= */
+
+@media (max-height: 700px) and (min-width: 951px) {
+  .register-layout {
+    align-items: start;
+    padding-block: 12px 18px;
+  }
+
+  .register-intro {
+    top: 12px;
+    height: calc(100svh - 24px);
+    min-height: 0;
+  }
+
+  .register-intro-content {
+    margin-block: 12px;
+  }
+
+  .register-intro h1 {
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+  }
+
+  .register-benefits {
+    gap: 9px;
+    margin-top: 13px;
+  }
+
+  .register-card {
+    padding: 16px 19px;
+  }
+
+  .register-card-heading {
+    margin-bottom: 10px;
+  }
+
+  .register-form {
+    gap: 9px;
+  }
+
+  .register-fields {
+    gap: 7px;
+  }
+
+  .register-farm-section {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .register-login {
+    margin-top: 9px;
+    padding-top: 9px;
+  }
+
+  .register-home {
+    margin-top: 7px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 360px) {
+  .register-layout {
+    width: calc(100% - 22px);
+  }
+
+  .register-card {
+    padding-inline: 13px;
+  }
+
+  .register-card-heading h2 {
+    font-size: 1.45rem;
+  }
+
+  .register-role-option {
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .register-role-copy small {
+    font-size: .68rem;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .register-page *,
+  .register-page *::before,
+  .register-page *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* =========================================
+   AGRIHUB - EMBEDDED REGISTER PANEL
+   ========================================= */
+
+.register-page.register-embedded {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  isolation: auto;
+  background: transparent;
+}
+
+.register-embedded .register-background-glow {
+  display: none;
+}
+
+.register-embedded .register-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid rgba(var(--lamp-glow), 0.3);
+  box-shadow:
+    0 0 18px rgba(var(--lamp-glow), 0.12),
+    0 18px 50px rgba(0, 0, 0, 0.3);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.register-embedded .register-card:hover {
+  border-color: rgba(var(--lamp-glow), 0.75);
+  box-shadow:
+    0 0 12px rgba(var(--lamp-glow), 0.25),
+    0 0 32px rgba(var(--lamp-glow), 0.2),
+    0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.register-embedded .register-form {
+  gap: 12px;
+}
+
+.register-embedded .register-role-option:focus-visible,
+.register-embedded .register-form input:focus-visible {
+  outline: 2px solid var(--lamp-color);
+  outline-offset: 3px;
+  box-shadow: 0 0 14px rgba(var(--lamp-glow), 0.3);
+}
+
+.register-embedded .register-submit {
+  box-shadow: 0 0 16px rgba(var(--lamp-glow), 0.18);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.register-embedded .register-submit:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 12px rgba(var(--lamp-glow), 0.35),
+    0 0 28px rgba(var(--lamp-glow), 0.25);
+}
+
+.register-embedded .register-switch-login {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--lamp-color);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    text-shadow 0.2s ease;
+}
+
+.register-embedded .register-switch-login:hover {
+  color: #fff;
+  text-shadow: 0 0 12px rgba(var(--lamp-glow), 0.65);
+}
+
+@media (max-width: 600px) {
+  .register-embedded .register-card {
+    padding: 18px 15px;
+  }
+
+  .register-embedded .register-form {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-embedded .register-card,
+  .register-embedded .register-submit,
+  .register-embedded .register-switch-login {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   AGRIHUB EMBEDDED REGISTER PANEL
+   Only affects Register inside LampScene
+========================================= */
+
+.register-page.register-embedded {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+
+  overflow: visible;
+  background: transparent;
+}
+
+.register-page.register-embedded .register-layout {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.register-page.register-embedded .register-intro {
+  display: none !important;
+}
+
+.register-page.register-embedded .register-form-section {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.register-page.register-embedded .register-card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 30px 28px;
+
+  border: 1px solid rgba(var(--lamp-glow), 0.38);
+  border-radius: 22px;
+
+  background: rgba(28, 12, 21, 0.94);
+
+  box-shadow:
+    0 0 18px rgba(var(--lamp-glow), 0.16),
+    0 0 38px rgba(var(--lamp-glow), 0.10),
+    inset 0 0 18px rgba(var(--lamp-glow), 0.04);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.register-page.register-embedded .register-card:hover {
+  border-color: rgba(var(--lamp-glow), 0.75);
+
+  box-shadow:
+    0 0 22px rgba(var(--lamp-glow), 0.28),
+    0 0 48px rgba(var(--lamp-glow), 0.16),
+    inset 0 0 20px rgba(var(--lamp-glow), 0.06);
+}
+
+.register-page.register-embedded .register-card input,
+.register-page.register-embedded .register-card select,
+.register-page.register-embedded .register-card textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.register-page.register-embedded .register-card button {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.register-page.register-embedded .register-card button:hover {
+  box-shadow: 0 0 16px rgba(var(--lamp-glow), 0.32);
+}
+
+.register-page.register-embedded .register-card button:focus-visible,
+.register-page.register-embedded .register-card input:focus-visible,
+.register-page.register-embedded .register-card select:focus-visible {
+  outline: 2px solid var(--lamp-color);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .register-page.register-embedded .register-card {
+    padding: 23px 18px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-page.register-embedded .register-card,
+  .register-page.register-embedded .register-card button {
+    transition: none;
+  }
+}
