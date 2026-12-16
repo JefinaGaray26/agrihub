@@ -1,0 +1,876 @@
+
+/* =========================================
+   AGRIHUB — CUSTOMER ADDRESSES
+   Cinematic Burgundy / Crimson Theme
+========================================= */
+
+.customer-addresses-page {
+  --address-text: #fff4f1;
+  --address-muted: #b9a3a5;
+  --address-red: #d13b50;
+  --address-border: rgba(190, 76, 96, 0.2);
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 35px clamp(16px, 3vw, 42px) 55px;
+  color: var(--address-text);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(145, 27, 51, 0.23), transparent 40%),
+    radial-gradient(ellipse at 95% 55%, rgba(95, 20, 38, 0.16), transparent 38%);
+}
+
+.customer-addresses-page,
+.customer-addresses-page * {
+  box-sizing: border-box;
+}
+
+/* Page header */
+
+.addresses-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  max-width: 1500px;
+  margin: 0 auto 28px;
+}
+
+.addresses-eyebrow {
+  margin: 0 0 8px;
+  color: #e16a7d;
+  font-size: 0.66rem;
+  font-weight: 850;
+  letter-spacing: 0.17em;
+}
+
+.addresses-page-header h1 {
+  margin: 0;
+  color: var(--address-text);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 950;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+
+.addresses-page-header h1 span {
+  color: var(--address-red);
+}
+
+.addresses-page-header > div:first-child > p:last-child {
+  max-width: 600px;
+  margin: 12px 0 0;
+  color: var(--address-muted);
+  font-size: 0.89rem;
+  line-height: 1.65;
+}
+
+.addresses-header-icon {
+  display: grid;
+  flex: 0 0 75px;
+  width: 75px;
+  height: 75px;
+  place-items: center;
+  border: 1px solid rgba(209, 59, 80, 0.3);
+  border-radius: 21px;
+  background: rgba(164, 40, 63, 0.16);
+  box-shadow: 0 0 35px rgba(180, 34, 62, 0.1);
+  font-size: 2rem;
+}
+
+/* Feedback */
+
+.addresses-message {
+  max-width: 1500px;
+  margin: 0 auto 20px;
+}
+
+/* Main layout */
+
+.addresses-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  align-items: start;
+  gap: 23px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.addresses-form-section,
+.addresses-saved-section {
+  min-width: 0;
+}
+
+/* Form card */
+
+.addresses-form-card {
+  display: grid;
+  gap: 21px;
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid var(--address-border);
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, rgba(74, 22, 35, 0.3), transparent 55%),
+    rgba(29, 10, 16, 0.93);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+}
+
+.addresses-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid rgba(190, 76, 96, 0.17);
+}
+
+.addresses-step-icon {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(209, 59, 80, 0.25);
+  border-radius: 13px;
+  background: rgba(164, 40, 63, 0.17);
+  color: #ff9aaa;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.addresses-section-heading .addresses-eyebrow {
+  margin-bottom: 4px;
+  font-size: 0.61rem;
+}
+
+.addresses-section-heading h2 {
+  margin: 0;
+  color: var(--address-text);
+  font-size: 1.2rem;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+}
+
+/* Form grid */
+
+.addresses-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  min-width: 0;
+}
+
+/* Form controls inherit global FormField styles.
+   This section only adds spacing and safe sizing. */
+
+.addresses-form-card input,
+.addresses-form-card select,
+.addresses-form-card textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.addresses-form-card .form-field {
+  min-width: 0;
+}
+
+/* Map section */
+
+.addresses-map-section {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(190, 76, 96, 0.17);
+  border-radius: 15px;
+  background: rgba(10, 5, 8, 0.3);
+}
+
+.addresses-map-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.addresses-map-heading > span {
+  font-size: 1.35rem;
+}
+
+.addresses-map-heading h3 {
+  margin: 0 0 5px;
+  color: #fff0ed;
+  font-size: 0.92rem;
+  font-weight: 850;
+}
+
+.addresses-map-heading p {
+  margin: 0;
+  color: var(--address-muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+/* Default checkbox */
+
+.addresses-default-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid rgba(190, 76, 96, 0.17);
+  border-radius: 12px;
+  background: rgba(10, 5, 8, 0.3);
+  cursor: pointer;
+}
+
+.addresses-default-checkbox input {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: #d13b50;
+  cursor: pointer;
+}
+
+.addresses-default-checkbox span {
+  display: grid;
+  gap: 5px;
+}
+
+.addresses-default-checkbox strong {
+  color: #fff0ed;
+  font-size: 0.82rem;
+}
+
+.addresses-default-checkbox small {
+  color: var(--address-muted);
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+/* Form actions */
+
+.addresses-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.addresses-save-button,
+.addresses-cancel-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 19px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 850;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.addresses-save-button {
+  border-color: rgba(255, 160, 174, 0.2);
+  background: linear-gradient(135deg, #d9445c, #a91f3b);
+  box-shadow: 0 8px 22px rgba(180, 34, 62, 0.2);
+  color: white;
+}
+
+.addresses-cancel-button {
+  border-color: rgba(190, 76, 96, 0.25);
+  background: rgba(72, 22, 35, 0.5);
+  color: #f2c1c8;
+}
+
+.addresses-save-button:hover:not(:disabled),
+.addresses-cancel-button:hover {
+  transform: translateY(-2px);
+}
+
+.addresses-save-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Saved addresses heading */
+
+.addresses-saved-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.addresses-saved-heading .addresses-eyebrow {
+  margin-bottom: 5px;
+  font-size: 0.61rem;
+}
+
+.addresses-saved-heading h2 {
+  margin: 0;
+  color: var(--address-text);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.addresses-count {
+  padding: 7px 10px;
+  border: 1px solid rgba(209, 59, 80, 0.25);
+  border-radius: 8px;
+  background: rgba(164, 40, 63, 0.15);
+  color: #f19aaa;
+  font-size: 0.64rem;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+/* Saved address cards */
+
+.addresses-list {
+  display: grid;
+  gap: 14px;
+}
+
+.saved-address-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid rgba(190, 76, 96, 0.18);
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(74, 22, 35, 0.25), transparent 60%),
+    rgba(29, 10, 16, 0.91);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+.saved-address-card.is-default {
+  border-color: rgba(209, 59, 80, 0.42);
+  box-shadow:
+    inset 3px 0 0 #c93650,
+    0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.saved-address-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(190, 76, 96, 0.14);
+}
+
+.saved-address-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.saved-address-icon {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(164, 40, 63, 0.18);
+  font-size: 1.2rem;
+}
+
+.saved-address-label h3 {
+  margin: 0 0 5px;
+  color: #fff0ed;
+  font-size: 0.95rem;
+  font-weight: 850;
+}
+
+.saved-address-default {
+  display: inline-block;
+  color: #f19aaa;
+  font-size: 0.59rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.saved-address-date {
+  color: var(--address-muted);
+  font-size: 0.65rem;
+  text-align: right;
+}
+
+.saved-address-details {
+  display: grid;
+  gap: 7px;
+  padding: 15px 0;
+}
+
+.saved-address-details strong {
+  color: #fff0ed;
+  font-size: 0.86rem;
+}
+
+.saved-address-details > span {
+  color: #e8a2ae;
+  font-size: 0.78rem;
+}
+
+.saved-address-details p {
+  margin: 3px 0 0;
+  color: var(--address-muted);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* Address actions */
+
+.saved-address-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(190, 76, 96, 0.14);
+}
+
+.address-action-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 11px;
+  border: 1px solid rgba(190, 76, 96, 0.2);
+  border-radius: 8px;
+  background: rgba(72, 22, 35, 0.43);
+  color: #f0c0c8;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.address-action-button:hover {
+  background: rgba(125, 32, 52, 0.55);
+}
+
+.address-remove-button {
+  border-color: rgba(220, 78, 91, 0.2);
+  color: #f18c99;
+}
+
+.address-remove-button:hover {
+  background: rgba(145, 34, 48, 0.3);
+}
+
+/* Loading and empty states */
+
+.addresses-state-card {
+  display: grid;
+  min-height: 190px;
+  padding: 20px;
+  place-items: center;
+  border: 1px solid var(--address-border);
+  border-radius: 15px;
+  background: rgba(29, 10, 16, 0.85);
+}
+
+/* Footer */
+
+.addresses-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  max-width: 1500px;
+  margin: 27px auto 0;
+  color: var(--address-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.addresses-footer span {
+  font-size: 1rem;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .addresses-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .addresses-saved-section {
+    margin-top: 8px;
+  }
+
+  .addresses-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .customer-addresses-page {
+    padding: 25px 15px 40px;
+  }
+
+  .addresses-page-header {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .addresses-header-icon {
+    flex-basis: 55px;
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    font-size: 1.5rem;
+  }
+
+  .addresses-form-card {
+    padding: 19px;
+  }
+
+  .addresses-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .addresses-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .customer-addresses-page {
+    padding: 21px 11px 32px;
+  }
+
+  .addresses-page-header h1 {
+    font-size: 2rem;
+  }
+
+  .addresses-page-header > div:first-child > p:last-child {
+    font-size: 0.81rem;
+  }
+
+  .addresses-form-card {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .addresses-section-heading h2 {
+    font-size: 1.05rem;
+  }
+
+  .saved-address-card {
+    padding: 15px;
+  }
+
+  .saved-address-top {
+    flex-direction: column;
+  }
+
+  .saved-address-date {
+    text-align: left;
+  }
+
+  .addresses-form-actions {
+    flex-direction: column;
+  }
+
+  .addresses-save-button,
+  .addresses-cancel-button {
+    width: 100%;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .addresses-save-button,
+  .addresses-cancel-button,
+  .address-action-button {
+    transition: none;
+  }
+
+  .addresses-save-button:hover,
+  .addresses-cancel-button:hover {
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   ADDRESS FORM — FIX INPUT & SELECT CONTRAST
+========================================= */
+
+.customer-addresses-page .addresses-form-card input,
+.customer-addresses-page .addresses-form-card select,
+.customer-addresses-page .addresses-form-card textarea {
+  background-color: #241017 !important;
+  color: #fff4f1 !important;
+  border: 1px solid rgba(209, 59, 80, 0.35);
+  color-scheme: dark;
+}
+
+.customer-addresses-page .addresses-form-card select {
+  cursor: pointer;
+}
+
+.customer-addresses-page .addresses-form-card select option {
+  background-color: #241017;
+  color: #fff4f1;
+}
+
+.customer-addresses-page .addresses-form-card input::placeholder,
+.customer-addresses-page .addresses-form-card textarea::placeholder {
+  color: #b9a3a5;
+  opacity: 1;
+}
+
+.customer-addresses-page .addresses-form-card input:focus,
+.customer-addresses-page .addresses-form-card select:focus,
+.customer-addresses-page .addresses-form-card textarea:focus {
+  outline: none;
+  border-color: #d13b50;
+  box-shadow: 0 0 0 3px rgba(209, 59, 80, 0.15);
+}
+
+
+/* =========================================
+   ADDRESS PAGE — VISUAL POLISH ENHANCEMENTS
+   Preserves existing burgundy theme and hovers
+========================================= */
+
+/* Stronger visual depth for the form */
+.addresses-form-card {
+  position: relative;
+  isolation: isolate;
+  border-color: rgba(190, 76, 96, 0.25);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(209, 59, 80, 0.12),
+      transparent 42%
+    ),
+    linear-gradient(145deg, rgba(74, 22, 35, 0.3), transparent 55%),
+    rgba(29, 10, 16, 0.96);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 190, 200, 0.035);
+}
+
+/* Clearer section heading */
+.addresses-section-heading {
+  border-bottom-color: rgba(220, 91, 116, 0.24);
+}
+
+.addresses-step-icon {
+  box-shadow: 0 0 22px rgba(209, 59, 80, 0.13);
+}
+
+/* More noticeable map panel */
+.addresses-map-section {
+  border-color: rgba(209, 59, 80, 0.23);
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(190, 45, 72, 0.1),
+      transparent 65%
+    ),
+    rgba(10, 5, 8, 0.38);
+}
+
+.addresses-map-heading > span {
+  filter: drop-shadow(0 0 8px rgba(225, 85, 110, 0.35));
+}
+
+/* Default address checkbox hover and focus */
+.addresses-default-checkbox {
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.addresses-default-checkbox:hover {
+  border-color: rgba(225, 85, 110, 0.42);
+  background: rgba(125, 32, 52, 0.2);
+  box-shadow: 0 0 20px rgba(190, 45, 72, 0.09);
+}
+
+.addresses-default-checkbox:focus-within {
+  border-color: #d95a70;
+  box-shadow: 0 0 0 3px rgba(209, 59, 80, 0.13);
+}
+
+/* Stronger save button glow — retains original gradient */
+.addresses-save-button {
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.addresses-save-button:hover:not(:disabled) {
+  border-color: rgba(255, 190, 200, 0.45);
+  box-shadow:
+    0 10px 28px rgba(180, 34, 62, 0.32),
+    0 0 20px rgba(209, 59, 80, 0.2);
+}
+
+.addresses-cancel-button {
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.addresses-cancel-button:hover {
+  border-color: rgba(225, 85, 110, 0.42);
+  background: rgba(105, 29, 47, 0.62);
+}
+
+/* Saved address cards — richer depth and hover glow */
+.saved-address-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background 200ms ease;
+}
+
+.saved-address-card:not(.is-default):hover {
+  transform: translateY(-3px);
+  border-color: rgba(225, 85, 110, 0.42);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.24),
+    0 0 22px rgba(190, 45, 72, 0.1);
+}
+
+.saved-address-card.is-default {
+  border-color: rgba(225, 85, 110, 0.55);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(209, 59, 80, 0.16),
+      transparent 55%
+    ),
+    linear-gradient(145deg, rgba(74, 22, 35, 0.3), transparent 60%),
+    rgba(29, 10, 16, 0.95);
+  box-shadow:
+    inset 3px 0 0 #d9445c,
+    0 12px 32px rgba(0, 0, 0, 0.18),
+    0 0 18px rgba(190, 45, 72, 0.08);
+}
+
+.saved-address-card.is-default:hover {
+  transform: translateY(-3px);
+  border-color: #e15a73;
+  box-shadow:
+    inset 3px 0 0 #e15a73,
+    0 17px 38px rgba(0, 0, 0, 0.25),
+    0 0 25px rgba(209, 59, 80, 0.17);
+}
+
+/* More prominent default label */
+.saved-address-default {
+  padding: 4px 7px;
+  border: 1px solid rgba(225, 85, 110, 0.28);
+  border-radius: 5px;
+  background: rgba(190, 45, 72, 0.16);
+  text-shadow: 0 0 10px rgba(225, 85, 110, 0.2);
+}
+
+/* Address icon glow */
+.saved-address-icon {
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.saved-address-card:hover .saved-address-icon {
+  transform: translateY(-1px);
+  background: rgba(190, 45, 72, 0.27);
+  box-shadow: 0 0 17px rgba(209, 59, 80, 0.16);
+}
+
+/* Action buttons — preserve existing hover behavior */
+.address-action-button {
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.address-action-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(225, 85, 110, 0.42);
+  box-shadow: 0 0 14px rgba(190, 45, 72, 0.12);
+}
+
+.address-remove-button:hover {
+  border-color: rgba(240, 100, 115, 0.48);
+  box-shadow: 0 0 14px rgba(190, 45, 55, 0.16);
+}
+
+/* Keyboard accessibility */
+.address-action-button:focus-visible,
+.addresses-save-button:focus-visible,
+.addresses-cancel-button:focus-visible {
+  outline: 2px solid #f18ba1;
+  outline-offset: 3px;
+}
+
+/* Empty/loading state depth */
+.addresses-state-card {
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(190, 45, 72, 0.11),
+      transparent 65%
+    ),
+    rgba(29, 10, 16, 0.9);
+}
+
+/* Mobile: avoid hover lift on touch devices */
+@media (hover: none) {
+  .saved-address-card:hover,
+  .saved-address-card.is-default:hover {
+    transform: none;
+  }
+
+  .address-action-button:hover {
+    transform: none;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .saved-address-card,
+  .saved-address-icon,
+  .addresses-default-checkbox,
+  .addresses-save-button,
+  .addresses-cancel-button,
+  .address-action-button {
+    transition: none;
+  }
+
+  .saved-address-card:hover,
+  .saved-address-card.is-default:hover,
+  .address-action-button:hover,
+  .saved-address-icon {
+    transform: none;
+  }
+}

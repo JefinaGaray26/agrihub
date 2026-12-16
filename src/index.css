@@ -1,0 +1,85 @@
+/* AGRIHUB design tokens and base styles */
+:root {
+  --green-900: #14341f;
+  --green-800: #1a4629;
+  --green-700: #1f5a33;
+  --green-600: #2a7345;
+  --green-100: #e4f0e6;
+  --gold-500: #d9a030;
+  --gold-100: #f8ecd0;
+  --soil-700: #5b4636;
+  --cream: #faf6ec;
+  --white: #ffffff;
+  --ink: #1d2a22;
+  --muted: #55645b;
+  --line: #d9d4c4;
+  --danger: #a82d1a;
+  --danger-bg: #fbe9e5;
+  --success: #1f6b3a;
+  --success-bg: #e3f3e8;
+  --info-bg: #eef3f8;
+  --info: #24507a;
+
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 1px 2px rgba(20, 52, 31, 0.08), 0 4px 14px rgba(20, 52, 31, 0.07);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+a {
+  color: var(--green-700);
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
