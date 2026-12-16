@@ -3,16 +3,23 @@ import { useAuth } from './useAuth.js';
 import FullPageLoader from '../components/FullPageLoader.jsx';
 import AccountBlockedPage from '../pages/AccountBlockedPage.jsx';
 
-// Wraps every page that needs a logged-in, active user.
 export default function RequireAuth() {
   const { loading, session, profile, profileError } = useAuth();
 
   if (loading) {
     return <FullPageLoader label="Checking your session…" />;
   }
+
   if (!session) {
-    return <Navigate to="/login" replace />;
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={{ openLogin: true }}
+      />
+    );
   }
+
   if (!profile) {
     return (
       <AccountBlockedPage
@@ -21,6 +28,7 @@ export default function RequireAuth() {
       />
     );
   }
+
   if (!profile.is_active) {
     return (
       <AccountBlockedPage
@@ -29,5 +37,6 @@ export default function RequireAuth() {
       />
     );
   }
+
   return <Outlet />;
 }

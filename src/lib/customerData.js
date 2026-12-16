@@ -1,6 +1,21 @@
-// Every Supabase call used by the Customer module lives here (see farmerData.js for the Farmer module).
-// It connects the real Supabase client to the marketplace calls in marketplaceApi.js.
+
 import { supabase } from './supabaseClient.js';
 import { createMarketplaceApi } from './marketplaceApi.js';
+import { scanCart } from './cartCheck.js';
 
-export const { listMarketplaceProducts, listCategories } = createMarketplaceApi(supabase);
+const { listMarketplaceProducts, listCategories } = createMarketplaceApi(supabase);
+
+export { listMarketplaceProducts, listCategories };
+
+export async function checkAvailability(lines) {
+  return scanCart(lines, async ({ categoryId, limit, offset }) => {
+    const page = Math.floor(offset / limit) + 1;
+
+    const result = await listMarketplaceProducts(
+      { categoryId, page },
+      limit,
+    );
+
+    return result.products;
+  });
+}

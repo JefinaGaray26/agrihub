@@ -1,0 +1,131 @@
+
+/* =========================================
+   AGRIHUB — CONSISTENT PRODUCT IMAGES
+   Shared visual style with Farmer My Products
+========================================= */
+
+.agri-product-media {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f5f0ed;
+  border-radius: inherit;
+}
+
+.agri-product-media-large {
+  aspect-ratio: auto;
+  border-radius: 14px;
+}
+
+.agri-product-media img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 250ms ease, transform 350ms ease;
+}
+
+.agri-product-media.is-loaded img {
+  opacity: 1;
+}
+
+/* Loading */
+
+.agri-image-loading {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  inset: 0;
+  place-items: center;
+  background: #f5f0ed;
+}
+
+.agri-image-loader {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(120, 45, 65, 0.12);
+  border-top-color: #e34d68;
+  border-right-color: #a92b49;
+  border-radius: 50%;
+  animation: agri-image-spin 750ms linear infinite;
+}
+
+@keyframes agri-image-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.agri-image-loading-text {
+  position: absolute;
+  top: calc(50% + 27px);
+  color: #876d75;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+/* Placeholder */
+
+.agri-product-placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(198, 47, 75, 0.12),
+      transparent 55%
+    ),
+    #f5f0ed;
+}
+
+.agri-placeholder-icon {
+  font-size: 1.8rem;
+  opacity: 0.9;
+}
+
+.agri-placeholder-letter {
+  color: #a92b49;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px rgba(222, 69, 98, 0.18);
+}
+
+.agri-placeholder-label {
+  color: #876d75;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Responsive */
+
+@media (prefers-reduced-motion: reduce) {
+  .agri-image-loader {
+    animation: none;
+  }
+
+  .agri-product-media img {
+    transition: none;
+  }
+}

@@ -1,0 +1,299 @@
+
+/* =========================================
+   AGRIHUB — CUSTOMER ORDERS PAGE
+   Cinematic Burgundy / Crimson
+========================================= */
+
+.customer-orders-page {
+  --orders-text: #fff4f1;
+  --orders-muted: #b9a3a5;
+  --orders-border: rgba(190, 76, 96, 0.2);
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0 0 35px;
+  color: var(--orders-text);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(145, 27, 51, 0.23), transparent 40%),
+    radial-gradient(ellipse at 95% 55%, rgba(95, 20, 38, 0.16), transparent 38%);
+  box-sizing: border-box;
+}
+
+.customer-orders-page *,
+.customer-orders-page *::before,
+.customer-orders-page *::after {
+  box-sizing: border-box;
+}
+
+/* Page Hero */
+
+.customer-orders-page > .page-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 270px;
+  margin: 0 0 30px;
+  padding: 38px clamp(22px, 4vw, 55px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0 0 16px 16px;
+  background-color: #35121f;
+  background-image: var(--page-hero-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.customer-orders-page > .page-hero .page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(25, 7, 14, 0.88) 0%,
+      rgba(35, 9, 19, 0.72) 48%,
+      rgba(25, 7, 14, 0.3) 100%
+    );
+  pointer-events: none;
+}
+
+.customer-orders-page > .page-hero .page-hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 780px;
+}
+
+.customer-orders-page > .page-hero .page-hero-eyebrow {
+  display: inline-flex;
+  margin-bottom: 12px;
+  padding: 6px 11px;
+  color: #ffb0bf;
+  background: rgba(190, 48, 75, 0.22);
+  border: 1px solid rgba(235, 104, 128, 0.3);
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.customer-orders-page > .page-hero h1 {
+  margin: 0;
+  color: #fff6f7;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+.customer-orders-page > .page-hero p {
+  max-width: 650px;
+  margin: 12px 0 0;
+  color: #f0dfe3;
+  font-size: clamp(0.88rem, 1.4vw, 1.02rem);
+  line-height: 1.7;
+}
+
+.customer-orders-page > .page-hero .page-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Shop Button */
+
+.customer-orders-page .orders-shop-button {
+  display: inline-flex;
+  min-height: 45px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 160, 174, 0.25);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #d9445c, #a91f3b);
+  box-shadow: 0 8px 22px rgba(180, 34, 62, 0.2);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 850;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.customer-orders-page .orders-shop-button span {
+  font-size: 1.1rem;
+}
+
+.customer-orders-page .orders-shop-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 27px rgba(180, 34, 62, 0.3);
+}
+
+/* Main Content */
+
+.customer-orders-content {
+  width: calc(100% - clamp(24px, 6vw, 84px));
+  max-width: 1500px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid var(--orders-border);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(74, 22, 35, 0.3), transparent 55%),
+    rgba(29, 10, 16, 0.9);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+}
+
+/* Section Heading */
+
+.customer-orders-page .orders-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 23px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid rgba(190, 76, 96, 0.17);
+}
+
+.customer-orders-page .orders-section-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.customer-orders-page .orders-section-icon {
+  display: grid;
+  flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  border: 1px solid rgba(209, 59, 80, 0.25);
+  border-radius: 13px;
+  background: rgba(164, 40, 63, 0.17);
+  font-size: 1.25rem;
+}
+
+.customer-orders-page .orders-eyebrow {
+  margin: 0 0 5px;
+  color: #e16a7d;
+  font-size: 0.65rem;
+  font-weight: 850;
+  letter-spacing: 0.15em;
+}
+
+.customer-orders-page .orders-section-heading h2 {
+  margin: 0;
+  color: var(--orders-text);
+  font-size: 1.2rem;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+.customer-orders-page .orders-section-description {
+  margin: 6px 0 0;
+  color: var(--orders-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.customer-orders-page .orders-customer-badge {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid rgba(190, 76, 96, 0.2);
+  border-radius: 9px;
+  background: rgba(91, 25, 41, 0.35);
+  color: #eab0b9;
+  font-size: 0.7rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* Order List */
+
+.customer-orders-page .customer-orders-list {
+  width: 100%;
+  min-width: 0;
+  color: var(--orders-text);
+}
+
+.customer-orders-page .customer-orders-list > * {
+  min-width: 0;
+}
+
+/* Footer */
+
+.customer-orders-page .customer-orders-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  max-width: 1500px;
+  margin: 28px auto 0;
+  padding: 0 15px;
+  color: var(--orders-muted);
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+  .customer-orders-page > .page-hero {
+    min-height: 220px;
+    padding: 30px 20px;
+  }
+
+  .customer-orders-content {
+    padding: 19px;
+  }
+
+  .customer-orders-page .orders-section-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .customer-orders-page > .page-hero {
+    min-height: 200px;
+    padding: 25px 15px;
+  }
+
+  .customer-orders-content {
+    width: calc(100% - 24px);
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  .customer-orders-page .orders-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .customer-orders-page .orders-section-heading h2 {
+    font-size: 1.05rem;
+  }
+
+  .customer-orders-page .orders-customer-badge {
+    margin-left: 58px;
+  }
+
+  .customer-orders-page .orders-shop-button {
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-orders-page .orders-shop-button {
+    transition: none;
+  }
+
+  .customer-orders-page .orders-shop-button:hover {
+    transform: none;
+  }
+}

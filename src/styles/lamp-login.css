@@ -1,0 +1,2737 @@
+
+/* =========================================================
+   AGRIHUB — GUARDIAN OF HARVEST
+   Farmer Cat Login Experience
+   Burgundy Aura / Interactive / Responsive
+   ========================================================= */
+
+.lamp-login.harvest-scene {
+  --harvest-accent: var(--lamp-color, #a52e48);
+  --harvest-rgb: var(--lamp-glow, 165, 46, 72);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  align-items: center;
+  justify-items: center;
+  gap: 0;
+  overflow: hidden;
+  padding: 1.2rem clamp(1rem, 4vw, 3.5rem) .9rem;
+  color: #fff2f0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(var(--harvest-rgb), .2), transparent 42%),
+    radial-gradient(ellipse at 12% 85%, rgba(91, 15, 39, .38), transparent 48%),
+    radial-gradient(ellipse at 90% 10%, rgba(91, 25, 49, .25), transparent 43%),
+    linear-gradient(135deg, #080407 0%, #1b0912 48%, #10050b 100%);
+  transition: background 800ms ease;
+}
+
+/* ENCHANTED FARM BACKGROUND */
+
+.harvest-background-landscape {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .65;
+  background:
+    radial-gradient(ellipse at 15% 83%, rgba(93, 37, 52, .28), transparent 28%),
+    radial-gradient(ellipse at 85% 78%, rgba(93, 37, 52, .24), transparent 30%),
+    linear-gradient(180deg, transparent 45%, rgba(8, 3, 7, .7) 100%);
+}
+
+.harvest-background-landscape::before,
+.harvest-background-landscape::after {
+  content: "";
+  position: absolute;
+  bottom: -14%;
+  width: 52%;
+  height: 42%;
+  border-radius: 50% 50% 0 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(var(--harvest-rgb), .14), transparent 65%),
+    linear-gradient(180deg, #30101f, #120710);
+  filter: blur(2px);
+}
+
+.harvest-background-landscape::before {
+  left: -13%;
+  transform: rotate(-8deg);
+}
+
+.harvest-background-landscape::after {
+  right: -13%;
+  transform: rotate(8deg);
+}
+
+.harvest-background-glow {
+  position: absolute;
+  z-index: -1;
+  top: 43%;
+  left: 50%;
+  width: min(90vw, 850px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(var(--harvest-rgb), .2),
+    rgba(var(--harvest-rgb), .06) 48%,
+    transparent 72%
+  );
+  filter: blur(38px);
+  opacity: .65;
+  transform: translate(-50%, -50%);
+  transition: opacity 900ms ease, transform 900ms ease;
+}
+
+.harvest-scene.is-on .harvest-background-glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.harvest-scene .lamp-login-noise {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+/* FLOATING PARTICLES */
+
+.harvest-particle-field {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.harvest-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e6ad70;
+  opacity: .38;
+  box-shadow: 0 0 9px var(--harvest-accent);
+  animation: harvest-particle-float 6s ease-in-out infinite alternate;
+}
+
+.harvest-scene.is-on .harvest-particle {
+  opacity: .9;
+  box-shadow:
+    0 0 9px var(--harvest-accent),
+    0 0 20px rgba(var(--harvest-rgb), .8);
+}
+
+@keyframes harvest-particle-float {
+  from {
+    transform: translate3d(0, 12px, 0) scale(.7);
+  }
+  to {
+    transform: translate3d(12px, -25px, 0) scale(1.4);
+  }
+}
+
+/* BRAND */
+
+.harvest-scene .lamp-login-brand {
+  position: relative;
+  z-index: 10;
+  justify-self: start;
+  align-self: start;
+  display: grid;
+  gap: .25rem;
+  line-height: 1;
+}
+
+.harvest-scene .lamp-login-brand a {
+  color: #fff7f5;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-decoration: none;
+  transition: text-shadow .25s ease, color .25s ease;
+}
+
+.harvest-scene .lamp-login-brand a span {
+  color: var(--harvest-accent);
+  transition: color .6s ease;
+}
+
+.harvest-scene .lamp-login-brand a:hover {
+  text-shadow: 0 0 18px rgba(var(--harvest-rgb), .65);
+}
+
+.harvest-scene .lamp-login-brand p {
+  margin: 0;
+  color: #c1a1aa;
+  font-size: .57rem;
+  font-weight: 700;
+  letter-spacing: .28em;
+}
+
+/* MAIN CHARACTER STAGE */
+
+.harvest-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(100%, 510px);
+  min-height: 480px;
+  place-items: center;
+  justify-self: center;
+  align-self: center;
+  overflow: visible;
+}
+
+/* AURA RINGS */
+
+.harvest-aura-ring {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 330px;
+  max-width: 86%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(var(--harvest-rgb), .25);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .4;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 800ms ease,
+    border-color 800ms ease,
+    transform 900ms ease;
+}
+
+.harvest-aura-ring::before,
+.harvest-aura-ring::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--harvest-accent);
+  box-shadow:
+    0 0 12px var(--harvest-accent),
+    0 0 24px rgba(var(--harvest-rgb), .8);
+}
+
+.harvest-aura-ring::before {
+  top: 14%;
+  left: 18%;
+}
+
+.harvest-aura-ring::after {
+  right: 12%;
+  bottom: 19%;
+}
+
+.harvest-aura-ring-one {
+  animation: harvest-ring-rotate 22s linear infinite;
+}
+
+.harvest-aura-ring-two {
+  width: 390px;
+  border-style: dashed;
+  border-color: rgba(var(--harvest-rgb), .18);
+  animation: harvest-ring-rotate 32s linear infinite reverse;
+}
+
+.harvest-aura-ring-three {
+  width: 440px;
+  border-color: rgba(229, 181, 122, .13);
+  animation: harvest-ring-pulse 7s ease-in-out infinite;
+}
+
+.harvest-scene.is-on .harvest-aura-ring {
+  opacity: .9;
+  border-color: rgba(var(--harvest-rgb), .65);
+}
+
+.harvest-scene.is-on .harvest-aura-ring-three {
+  transform: translate(-50%, -50%) scale(1.13);
+}
+
+@keyframes harvest-ring-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes harvest-ring-pulse {
+  0%, 100% {
+    opacity: .2;
+    transform: translate(-50%, -50%) scale(.96);
+  }
+  50% {
+    opacity: .65;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+/* CHARACTER LIGHTING */
+
+.harvest-energy-wave {
+  position: absolute;
+  z-index: 1;
+  top: 48%;
+  left: 50%;
+  width: 350px;
+  max-width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--harvest-rgb), .3),
+    rgba(var(--harvest-rgb), .1) 48%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  opacity: .2;
+  transform: translate(-50%, -50%) scale(.8);
+  transition: opacity 900ms ease, transform 900ms ease;
+  pointer-events: none;
+}
+
+.harvest-scene.is-on .harvest-energy-wave {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+.harvest-ground-light {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  width: 210px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(var(--harvest-rgb), .6);
+  filter: blur(28px);
+  opacity: .25;
+  transform: translateX(-50%);
+  transition: width 800ms ease, opacity 800ms ease;
+}
+
+.harvest-scene.is-on .harvest-ground-light {
+  width: 310px;
+  opacity: .8;
+}
+
+/* FARMER CAT BUTTON */
+
+.farmer-cat-control {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  width: min(100%, 390px);
+  aspect-ratio: 440 / 500;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 42%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: farmer-cat-float 5s ease-in-out infinite;
+  transition: filter 350ms ease, transform 350ms ease;
+}
+
+.farmer-cat-control:focus-visible {
+  outline: 2px solid var(--harvest-accent);
+  outline-offset: 9px;
+  filter: drop-shadow(0 0 15px rgba(var(--harvest-rgb), .5));
+}
+
+@keyframes farmer-cat-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.farmer-cat-art {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter:
+    drop-shadow(0 20px 22px rgba(0, 0, 0, .45))
+    drop-shadow(0 0 10px rgba(var(--harvest-rgb), .14));
+  transition: filter 500ms ease, transform 500ms ease;
+}
+
+.farmer-cat-back-glow {
+  position: absolute;
+  z-index: 0;
+  inset: 13%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--harvest-rgb), .38),
+    rgba(var(--harvest-rgb), .12) 52%,
+    transparent 75%
+  );
+  filter: blur(28px);
+  opacity: .4;
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.farmer-cat-control:hover .farmer-cat-art,
+.farmer-cat-control:focus-visible .farmer-cat-art {
+  filter:
+    drop-shadow(0 20px 24px rgba(0, 0, 0, .45))
+    drop-shadow(0 0 18px rgba(var(--harvest-rgb), .6))
+    drop-shadow(0 0 34px rgba(var(--harvest-rgb), .28));
+  transform: scale(1.035) translateY(-4px);
+}
+
+.farmer-cat-control:hover .farmer-cat-back-glow,
+.farmer-cat-control:focus-visible .farmer-cat-back-glow {
+  opacity: .9;
+  transform: scale(1.16);
+}
+
+.harvest-scene.is-on .farmer-cat-art {
+  filter:
+    drop-shadow(0 20px 25px rgba(0, 0, 0, .45))
+    drop-shadow(0 0 22px rgba(var(--harvest-rgb), .58))
+    drop-shadow(0 0 42px rgba(var(--harvest-rgb), .24));
+}
+
+/* CAT ANIMATIONS */
+
+.farmer-cat-tail {
+  transform-origin: 300px 345px;
+  animation: farmer-cat-tail-sway 3s ease-in-out infinite;
+}
+
+.farmer-cat-ears {
+  transform-origin: 220px 100px;
+  animation: farmer-cat-ear-move 6s ease-in-out infinite;
+}
+
+.farmer-cat-hat {
+  transform-origin: 220px 100px;
+  animation: farmer-cat-hat-bob 5s ease-in-out infinite;
+}
+
+.farmer-cat-eyes {
+  transform-origin: center;
+  animation: farmer-cat-blink 5.5s infinite;
+}
+
+.farmer-cat-harvest {
+  transform-origin: 220px 345px;
+  animation: farmer-cat-basket-glow 4s ease-in-out infinite;
+}
+
+.farmer-cat-paws {
+  transform-origin: 220px 340px;
+  animation: farmer-cat-paw-hold 5s ease-in-out infinite;
+}
+
+.farmer-cat-emblem {
+  transform-origin: 220px 390px;
+  animation: farmer-cat-emblem-glow 3s ease-in-out infinite;
+}
+
+@keyframes farmer-cat-tail-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes farmer-cat-ear-move {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  91% { transform: rotate(-3deg); }
+  95% { transform: rotate(2deg); }
+}
+
+@keyframes farmer-cat-hat-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes farmer-cat-blink {
+  0%, 43%, 47%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(.08); }
+}
+
+@keyframes farmer-cat-basket-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.08) drop-shadow(0 0 7px rgba(255, 199, 110, .28)); }
+}
+
+@keyframes farmer-cat-paw-hold {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes farmer-cat-emblem-glow {
+  0%, 100% { filter: drop-shadow(0 0 1px rgba(255, 220, 145, .2)); }
+  50% { filter: drop-shadow(0 0 8px rgba(255, 220, 145, .85)); }
+}
+
+/* HOVER HIGHLIGHTS */
+
+.farmer-cat-control:hover .farmer-cat-tail {
+  animation-duration: 1.6s;
+}
+
+.farmer-cat-control:hover .farmer-cat-harvest {
+  filter: brightness(1.2) drop-shadow(0 0 9px rgba(255, 193, 91, .5));
+}
+
+.farmer-cat-control:hover .farmer-cat-emblem {
+  filter: drop-shadow(0 0 12px rgba(255, 218, 143, .9));
+}
+
+/* CAT SPARKLES */
+
+.farmer-cat-spark {
+  position: absolute;
+  z-index: 5;
+  color: #f3c37c;
+  font-size: 1.4rem;
+  text-shadow: 0 0 12px var(--harvest-accent), 0 0 22px rgba(var(--harvest-rgb), .7);
+  pointer-events: none;
+  animation: farmer-cat-sparkle 3s ease-in-out infinite;
+}
+
+.farmer-cat-spark-one {
+  top: 17%;
+  left: 13%;
+}
+
+.farmer-cat-spark-two {
+  top: 35%;
+  right: 9%;
+  font-size: 1rem;
+  animation-delay: .8s;
+}
+
+.farmer-cat-spark-three {
+  bottom: 22%;
+  right: 15%;
+  font-size: 1.1rem;
+  animation-delay: 1.5s;
+}
+
+@keyframes farmer-cat-sparkle {
+  0%, 100% {
+    opacity: .2;
+    transform: scale(.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(35deg);
+  }
+}
+
+.farmer-cat-hint {
+  position: absolute;
+  z-index: 6;
+  bottom: 1%;
+  left: 50%;
+  width: max-content;
+  max-width: 100%;
+  color: #e7c3c6;
+  font-size: .58rem;
+  font-weight: 900;
+  letter-spacing: .2em;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(var(--harvest-rgb), .65);
+  transform: translateX(-50%);
+  transition: color 250ms ease, text-shadow 250ms ease;
+}
+
+.farmer-cat-control:hover .farmer-cat-hint {
+  color: #fff0dc;
+  text-shadow: 0 0 16px rgba(var(--harvest-rgb), .9);
+}
+
+/* HARVEST ENERGY CORE */
+
+.harvest-energy-core {
+  position: absolute;
+  z-index: 5;
+  top: 48%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.harvest-energy-core span {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--harvest-accent);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.harvest-scene.is-on .harvest-energy-core span {
+  animation: harvest-energy-expand 3s ease-out infinite;
+}
+
+.harvest-scene.is-on .harvest-energy-core span:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.harvest-scene.is-on .harvest-energy-core span:nth-child(3) {
+  animation-delay: 2s;
+}
+
+@keyframes harvest-energy-expand {
+  0% {
+    transform: scale(1);
+    opacity: .85;
+  }
+  100% {
+    transform: scale(35);
+    opacity: 0;
+  }
+}
+
+/* LOGIN PANEL — CENTERED BESIDE CAT */
+
+.harvest-scene .lamp-login-panel {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  width: min(100%, 420px);
+  grid-template-rows: 0fr;
+  justify-self: center;
+  align-self: center;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(20px) scale(.98);
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(.2, .75, .25, 1),
+    visibility 650ms;
+}
+
+.harvest-scene .lamp-login-panel.panel-visible {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* LOGIN CARD */
+
+.harvest-scene .lamp-form-card {
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  border: 1px solid rgba(var(--harvest-rgb), .48);
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(43, 12, 27, .97), rgba(14, 6, 12, .98));
+  box-shadow:
+    0 20px 65px rgba(0, 0, 0, .48),
+    0 0 28px rgba(var(--harvest-rgb), .15),
+    inset 0 1px 0 rgba(255, 220, 225, .08);
+  backdrop-filter: blur(20px);
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms ease;
+}
+
+.harvest-scene .lamp-form-card:hover {
+  border-color: var(--harvest-accent);
+  box-shadow:
+    0 0 12px rgba(var(--harvest-rgb), .7),
+    0 0 28px rgba(var(--harvest-rgb), .4),
+    0 20px 65px rgba(0, 0, 0, .48),
+    inset 0 1px 0 rgba(255, 220, 225, .1);
+  transform: translateY(-3px);
+}
+
+.harvest-scene .lamp-form-kicker {
+  color: var(--harvest-accent);
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+
+.harvest-scene .lamp-form-card h1 {
+  margin-top: .55rem;
+  color: #fff5f3;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
+  line-height: 1.1;
+}
+
+.harvest-scene .lamp-form-card h1 span {
+  color: var(--harvest-accent);
+}
+
+.harvest-scene .lamp-form-intro {
+  margin-top: .55rem;
+  color: #c9aeb3;
+  font-size: .9rem;
+}
+
+.harvest-scene .lamp-form-card .alert {
+  margin-top: 1rem;
+  color: #ffe8ed;
+  background: rgba(150, 35, 75, .24);
+  border-color: #c75a83;
+}
+
+.harvest-scene .lamp-form-fields {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.harvest-scene .lamp-form-card .field {
+  gap: .4rem;
+}
+
+.harvest-scene .lamp-form-card .field label {
+  color: #f0dadd;
+  font-size: .83rem;
+}
+
+.harvest-scene .lamp-form-card .field input {
+  min-height: 48px;
+  border: 1px solid #68404b;
+  border-radius: 10px;
+  color: #fff5f3;
+  background: #190a10;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.harvest-scene .lamp-form-card .field input::placeholder {
+  color: #a17d86;
+}
+
+.harvest-scene .lamp-form-card .field input:focus {
+  border-color: var(--harvest-accent);
+  outline: 2px solid rgba(var(--harvest-rgb), .24);
+  outline-offset: 1px;
+  box-shadow: 0 0 18px rgba(var(--harvest-rgb), .2);
+}
+
+.harvest-scene .lamp-form-card .field .field-error {
+  color: #ff9db8;
+}
+
+/* LOGIN BUTTON */
+
+.harvest-scene .lamp-submit {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  padding: .7rem 1rem;
+  border: 1px solid rgba(255, 220, 225, .15);
+  border-radius: 10px;
+  color: #fff5f3;
+  background: linear-gradient(110deg, #68192e, #a52e48);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(var(--harvest-rgb), .24);
+  transition:
+    filter 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background 300ms ease;
+}
+
+.harvest-scene .lamp-submit:hover:not(:disabled) {
+  filter: brightness(1.2);
+  transform: translateY(-3px);
+  background: linear-gradient(110deg, #8c2342, var(--harvest-accent));
+  box-shadow:
+    0 0 12px rgba(var(--harvest-rgb), .85),
+    0 0 28px rgba(var(--harvest-rgb), .5),
+    0 8px 24px rgba(0, 0, 0, .3);
+}
+
+.harvest-scene .lamp-submit:active:not(:disabled) {
+  transform: translateY(0) scale(.99);
+}
+
+.harvest-scene .lamp-submit:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.harvest-scene .lamp-submit:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.harvest-scene .lamp-register-prompt {
+  margin-top: 1.1rem;
+  color: #c9aeb3;
+  text-align: center;
+  font-size: .85rem;
+}
+
+.harvest-scene .lamp-register-prompt a,
+.harvest-scene .lamp-home-link {
+  color: #ffe2e5;
+  font-weight: 700;
+  text-decoration-color: var(--harvest-accent);
+  text-underline-offset: 3px;
+  transition: color 200ms ease, text-shadow 200ms ease;
+}
+
+.harvest-scene .lamp-register-prompt a:hover,
+.harvest-scene .lamp-home-link:hover {
+  color: #fff;
+  text-shadow: 0 0 12px rgba(var(--harvest-rgb), .8);
+}
+
+.harvest-scene .lamp-home-link {
+  display: block;
+  width: fit-content;
+  margin: 1rem auto 0;
+  color: #c09ba3;
+  font-size: .78rem;
+}
+
+/* FEATURE STRIP */
+
+.harvest-feature-strip {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  width: min(100%, 900px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  justify-self: center;
+  gap: 1rem;
+  margin: .3rem auto 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(var(--harvest-rgb), .22);
+  border-radius: 18px;
+  background: linear-gradient(
+    110deg,
+    rgba(44, 13, 27, .72),
+    rgba(15, 7, 13, .78)
+  );
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, .2),
+    0 0 22px rgba(var(--harvest-rgb), .08);
+  backdrop-filter: blur(14px);
+}
+
+.harvest-feature-strip .earth-feature {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: .4rem .65rem;
+}
+
+.harvest-feature-strip .earth-feature + .earth-feature {
+  border-left: 1px solid rgba(var(--harvest-rgb), .22);
+}
+
+.harvest-feature-strip .earth-feature-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid rgba(var(--harvest-rgb), .32);
+  border-radius: 12px;
+  background: rgba(var(--harvest-rgb), .1);
+  font-size: 1.15rem;
+  transition: box-shadow 250ms ease, transform 250ms ease;
+}
+
+.harvest-feature-strip .earth-feature:hover .earth-feature-icon {
+  box-shadow: 0 0 16px rgba(var(--harvest-rgb), .45);
+  transform: translateY(-3px);
+}
+
+.harvest-feature-strip .earth-feature-copy {
+  min-width: 0;
+}
+
+.harvest-feature-strip .earth-feature h2 {
+  margin: 0;
+  color: var(--harvest-accent);
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+
+.harvest-feature-strip .earth-feature p {
+  margin: .25rem 0 0;
+  color: #c9aeb3;
+  font-size: .72rem;
+  line-height: 1.45;
+}
+
+/* FOOTER */
+
+.harvest-scene .lamp-login-footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  margin-top: auto;
+  padding-top: .8rem;
+  color: #b18a93;
+  font-size: .57rem;
+  font-weight: 800;
+  letter-spacing: .19em;
+}
+
+.harvest-scene .lamp-footer-dot {
+  color: var(--harvest-accent);
+}
+
+/* DESKTOP — BALANCED CAT AND LOGIN CARD */
+
+
+/* =========================================
+   DESKTOP: CENTER CAT + LOGIN AS ONE UNIT
+========================================= */
+
+@media (min-width: 900px) {
+  .lamp-login.harvest-scene {
+    display: grid !important;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    grid-template-columns:
+      minmax(280px, 360px)
+      minmax(320px, 400px);
+
+    grid-template-rows: auto auto;
+
+    justify-content: center;
+    align-content: center;
+    justify-items: center;
+    align-items: center;
+
+    column-gap: clamp(24px, 4vw, 60px);
+    row-gap: 18px;
+
+    padding: 35px 24px;
+    box-sizing: border-box;
+  }
+
+  /* AGRIHUB heading centered above both */
+  .lamp-login.harvest-scene .lamp-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    justify-self: center;
+  }
+
+  /* Cat on the left */
+  .lamp-login.harvest-scene .harvest-stage {
+    grid-column: 1;
+    grid-row: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 360px;
+    min-height: 480px;
+
+    margin: 0;
+    justify-self: center;
+    align-self: center;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  /* Login / Register on the right */
+  .lamp-login.harvest-scene .harvest-login-panel {
+    grid-column: 2;
+    grid-row: 2;
+
+    width: 100%;
+    max-width: 400px;
+    min-width: 0;
+
+    margin: 0;
+    justify-self: center;
+    align-self: center;
+  }
+}
+
+/* TABLET */
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .lamp-login.harvest-scene {
+    grid-template-rows: auto auto auto auto auto;
+    row-gap: .4rem;
+  }
+
+  .harvest-stage {
+    min-height: 390px;
+    width: min(100%, 430px);
+  }
+
+  .farmer-cat-control {
+    width: min(100%, 330px);
+  }
+
+  .harvest-scene .lamp-login-panel {
+    width: min(100%, 440px);
+  }
+
+  .harvest-feature-strip {
+    width: min(100%, 760px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 599px) {
+  .lamp-login.harvest-scene {
+    grid-template-rows: auto auto auto auto auto;
+    min-height: 100svh;
+    padding: 1rem .85rem .8rem;
+    row-gap: .35rem;
+  }
+
+  .harvest-scene .lamp-login-brand {
+    justify-self: start;
+  }
+
+  .harvest-stage {
+    width: 100%;
+    min-height: 320px;
+  }
+
+  .farmer-cat-control {
+    width: min(100%, 290px);
+  }
+
+  .harvest-aura-ring-one {
+    width: 270px;
+  }
+
+  .harvest-aura-ring-two {
+    width: 320px;
+  }
+
+  .harvest-aura-ring-three {
+    width: 350px;
+  }
+
+  .harvest-scene .lamp-login-panel {
+    width: min(100%, 440px);
+    margin-top: .2rem;
+  }
+
+  .harvest-scene .lamp-form-card {
+    padding: 1.25rem;
+  }
+
+  .harvest-feature-strip {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: .2rem;
+    padding: .7rem .85rem;
+  }
+
+  .harvest-feature-strip .earth-feature {
+    justify-content: flex-start;
+    padding: .55rem .4rem;
+  }
+
+  .harvest-feature-strip .earth-feature + .earth-feature {
+    border-top: 1px solid rgba(var(--harvest-rgb), .2);
+    border-left: 0;
+  }
+
+  .harvest-feature-strip .earth-feature-icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .harvest-feature-strip .earth-feature h2 {
+    font-size: .68rem;
+  }
+
+  .harvest-feature-strip .earth-feature p {
+    font-size: .7rem;
+  }
+
+  .harvest-scene .lamp-login-footer {
+    margin-top: .4rem;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .harvest-stage {
+    min-height: 285px;
+  }
+
+  .farmer-cat-control {
+    width: min(100%, 260px);
+  }
+
+  .harvest-feature-strip {
+    padding-inline: .6rem;
+  }
+
+  .harvest-scene .lamp-form-card {
+    padding: 1.05rem;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .harvest-scene *,
+  .harvest-scene *::before,
+  .harvest-scene *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* =========================================
+   AGRIHUB - DIRECT AURA COLOR SELECTOR
+   ========================================= */
+
+.harvest-scene {
+  --harvest-rgb: var(--lamp-glow);
+  --harvest-accent: var(--lamp-color);
+
+  transition:
+    background-color 0.6s ease,
+    color 0.4s ease;
+}
+
+.harvest-background-glow,
+.harvest-aura-ring,
+.harvest-energy-wave,
+.harvest-ground-light,
+.farmer-cat-back-glow {
+  transition:
+    background 0.6s ease,
+    border-color 0.6s ease,
+    box-shadow 0.6s ease,
+    filter 0.6s ease;
+}
+
+/* Aura selector placement */
+.harvest-stage {
+  position: relative;
+  margin-bottom: 52px;
+}
+
+.harvest-aura-selector {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: -48px;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  padding: 9px 17px;
+  border: 1px solid rgba(var(--harvest-rgb), 0.38);
+  border-radius: 999px;
+
+  background: rgba(25, 8, 17, 0.78);
+  box-shadow:
+    0 0 18px rgba(var(--harvest-rgb), 0.13),
+    inset 0 0 14px rgba(var(--harvest-rgb), 0.08);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Individual color buttons */
+.harvest-aura-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.harvest-aura-swatch {
+  display: block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--aura-swatch);
+
+  box-shadow:
+    0 0 7px rgba(var(--aura-glow), 0.75),
+    0 0 15px rgba(var(--aura-glow), 0.4);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Hover lighting */
+.harvest-aura-option:hover {
+  transform: translateY(-3px) scale(1.08);
+  border-color: var(--aura-swatch);
+  background: rgba(var(--aura-glow), 0.13);
+
+  box-shadow:
+    0 0 12px rgba(var(--aura-glow), 0.5),
+    0 0 25px rgba(var(--aura-glow), 0.25);
+}
+
+.harvest-aura-option:hover .harvest-aura-swatch {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 10px rgba(var(--aura-glow), 0.95),
+    0 0 22px rgba(var(--aura-glow), 0.65);
+}
+
+/* Selected aura */
+.harvest-aura-option.selected {
+  border: 2px solid var(--aura-swatch);
+  background: rgba(var(--aura-glow), 0.17);
+
+  box-shadow:
+    0 0 10px rgba(var(--aura-glow), 0.65),
+    0 0 24px rgba(var(--aura-glow), 0.35);
+}
+
+.harvest-aura-option.selected .harvest-aura-swatch {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 12px rgba(var(--aura-glow), 1),
+    0 0 24px rgba(var(--aura-glow), 0.7);
+}
+
+/* Electric pulse on click */
+.harvest-aura-option:active {
+  transform: scale(0.88);
+}
+
+.harvest-aura-option:active::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px solid var(--aura-swatch);
+  border-radius: 50%;
+  animation: harvest-aura-pulse 0.55s ease-out;
+  pointer-events: none;
+}
+
+@keyframes harvest-aura-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.65);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* Keyboard accessibility */
+.harvest-aura-option:focus-visible {
+  outline: 2px solid var(--aura-swatch);
+  outline-offset: 5px;
+
+  box-shadow:
+    0 0 12px rgba(var(--aura-glow), 0.75),
+    0 0 25px rgba(var(--aura-glow), 0.4);
+}
+
+/* Theme-colored scene lighting */
+.harvest-scene .harvest-background-glow {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(var(--harvest-rgb), 0.2),
+      transparent 68%
+    );
+}
+
+.harvest-scene .harvest-aura-ring {
+  border-color: rgba(var(--harvest-rgb), 0.32);
+  box-shadow:
+    0 0 16px rgba(var(--harvest-rgb), 0.14),
+    inset 0 0 16px rgba(var(--harvest-rgb), 0.1);
+}
+
+.harvest-scene .harvest-energy-wave {
+  border-color: rgba(var(--harvest-rgb), 0.45);
+  box-shadow: 0 0 22px rgba(var(--harvest-rgb), 0.22);
+}
+
+.harvest-scene .harvest-ground-light {
+  background: radial-gradient(
+    ellipse,
+    rgba(var(--harvest-rgb), 0.3),
+    transparent 70%
+  );
+}
+
+.harvest-scene .farmer-cat-back-glow {
+  background: radial-gradient(
+    ellipse,
+    rgba(var(--harvest-rgb), 0.38),
+    transparent 70%
+  );
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+  .harvest-stage {
+    margin-bottom: 48px;
+  }
+
+  .harvest-aura-selector {
+    gap: 9px;
+    padding: 8px 12px;
+    bottom: -43px;
+  }
+
+  .harvest-aura-option {
+    width: 32px;
+    height: 32px;
+  }
+
+  .harvest-aura-swatch {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .harvest-aura-option,
+  .harvest-aura-swatch,
+  .harvest-background-glow,
+  .harvest-aura-ring,
+  .harvest-energy-wave,
+  .harvest-ground-light,
+  .farmer-cat-back-glow {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+
+/* =========================================
+   AGRIHUB - CENTERED SIDE-BY-SIDE LAYOUT
+   Cat LEFT | Login RIGHT
+   ========================================= */
+
+/* Hide unnecessary bottom wording */
+.harvest-feature-strip,
+.lamp-login-footer {
+  display: none !important;
+}
+
+/* Main scene */
+.lamp-login.harvest-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  justify-items: center;
+  align-content: center;
+  min-height: 100svh;
+  width: 100%;
+  padding: 1.5rem 24px;
+  gap: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Center brand above the composition */
+.lamp-login.harvest-scene .lamp-login-brand {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: center;
+  align-self: start;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+/* Desktop: cat and login panel stay side by side */
+@media (min-width: 900px) {
+  .lamp-login.harvest-scene {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(280px, 390px)
+      minmax(320px, 420px)
+      minmax(0, 1fr);
+    grid-template-rows: auto minmax(500px, 1fr);
+    column-gap: clamp(16px, 2.5vw, 38px);
+    row-gap: 0;
+    padding: 1.5rem clamp(20px, 3vw, 48px);
+  }
+
+  .lamp-login.harvest-scene .lamp-login-brand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    text-align: center;
+    margin-bottom: .5rem;
+  }
+
+  /* Cat stays on the left */
+  .lamp-login.harvest-scene .harvest-stage {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    max-width: 390px;
+    min-height: 500px;
+    margin: 0;
+    justify-self: center;
+    align-self: center;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-control {
+    width: min(100%, 360px);
+  }
+
+  /* Login stays on the right, even while hidden */
+  .lamp-login.harvest-scene .harvest-login-panel {
+    grid-column: 3;
+    grid-row: 2;
+    width: 100%;
+    max-width: 420px;
+    margin: 0;
+    justify-self: center;
+    align-self: center;
+    transform: translateX(-22px) scale(.98);
+  }
+
+  .lamp-login.harvest-scene .harvest-login-panel.panel-visible {
+    transform: translateX(0) scale(1);
+  }
+
+  .lamp-login.harvest-scene .lamp-form-card {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* Tablet: balanced vertical composition */
+@media (min-width: 600px) and (max-width: 899px) {
+  .lamp-login.harvest-scene {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    row-gap: 0;
+    padding: 1.2rem 24px 2rem;
+  }
+
+  .lamp-login.harvest-scene .harvest-stage {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 430px);
+    min-height: 390px;
+    margin: 0 0 48px;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-control {
+    width: min(100%, 330px);
+  }
+
+  .lamp-login.harvest-scene .harvest-login-panel {
+    grid-column: 1;
+    grid-row: 3;
+    width: min(100%, 440px);
+    max-width: 440px;
+    margin: 0;
+    transform: translateY(18px) scale(.98);
+  }
+
+  .lamp-login.harvest-scene .harvest-login-panel.panel-visible {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile: cat above login panel */
+@media (max-width: 599px) {
+  .lamp-login.harvest-scene {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    min-height: 100svh;
+    padding: 1rem 16px 2rem;
+    row-gap: 0;
+  }
+
+  .lamp-login.harvest-scene .lamp-login-brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    text-align: center;
+    margin-bottom: .5rem;
+  }
+
+  .lamp-login.harvest-scene .harvest-stage {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 350px);
+    min-height: 350px;
+    margin: 0 0 45px;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-control {
+    width: min(100%, 290px);
+  }
+
+  .lamp-login.harvest-scene .harvest-aura-ring-one {
+    width: 270px;
+  }
+
+  .lamp-login.harvest-scene .harvest-aura-ring-two {
+    width: 320px;
+  }
+
+  .lamp-login.harvest-scene .harvest-aura-ring-three {
+    width: 350px;
+  }
+
+  .lamp-login.harvest-scene .harvest-aura-selector {
+    bottom: -43px;
+    gap: 9px;
+    padding: 8px 12px;
+  }
+
+  .lamp-login.harvest-scene .harvest-aura-option {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lamp-login.harvest-scene .harvest-aura-swatch {
+    width: 17px;
+    height: 17px;
+  }
+
+  .lamp-login.harvest-scene .harvest-login-panel {
+    grid-column: 1;
+    grid-row: 3;
+    width: min(100%, 440px);
+    max-width: 440px;
+    margin: 0;
+    transform: translateY(18px) scale(.98);
+  }
+
+  .lamp-login.harvest-scene .harvest-login-panel.panel-visible {
+    transform: translateY(0) scale(1);
+  }
+
+  .lamp-login.harvest-scene .lamp-form-card {
+    width: 100%;
+    padding: 1.25rem;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .lamp-login.harvest-scene {
+    padding-inline: 12px;
+  }
+
+  .lamp-login.harvest-scene .harvest-stage {
+    min-height: 310px;
+    width: min(100%, 310px);
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-control {
+    width: min(100%, 260px);
+  }
+
+  .lamp-login.harvest-scene .lamp-form-card {
+    padding: 1.05rem;
+  }
+
+  .lamp-login.harvest-scene .harvest-aura-selector {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+}
+
+/* Aura-colored electric hover pulse */
+.lamp-login.harvest-scene .farmer-cat-control:hover {
+  filter:
+    drop-shadow(0 0 12px rgba(var(--harvest-rgb), .32))
+    drop-shadow(0 0 24px rgba(var(--harvest-rgb), .18));
+}
+
+.lamp-login.harvest-scene .lamp-form-card:hover {
+  border-color: var(--harvest-accent);
+  box-shadow:
+    0 0 12px rgba(var(--harvest-rgb), .7),
+    0 0 28px rgba(var(--harvest-rgb), .4),
+    0 20px 65px rgba(0, 0, 0, .48),
+    inset 0 1px 0 rgba(var(--harvest-rgb), .16);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .lamp-login.harvest-scene .harvest-login-panel,
+  .lamp-login.harvest-scene .farmer-cat-control,
+  .lamp-login.harvest-scene .lamp-form-card {
+    transition: none !important;
+  }
+}
+
+
+
+/* =========================================
+   AGRIHUB - PREMIUM LOGIN / REGISTER TRANSITION
+========================================= */
+
+.lamp-login-panel .auth-panel-content {
+  display: grid;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+}
+
+.lamp-login-panel .auth-panel {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(56px, 0, 0) scale(.985);
+  will-change: transform, opacity;
+  transition:
+    transform 680ms cubic-bezier(.16, 1, .3, 1),
+    opacity 450ms ease,
+    visibility 0s linear 680ms;
+}
+
+.lamp-login-panel .auth-panel-login:not(.active) {
+  transform: translate3d(-56px, 0, 0) scale(.985);
+}
+
+.lamp-login-panel .auth-panel-register:not(.active) {
+  transform: translate3d(56px, 0, 0) scale(.985);
+}
+
+.lamp-login-panel .auth-panel.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 2;
+  transition:
+    transform 680ms cubic-bezier(.16, 1, .3, 1),
+    opacity 450ms ease,
+    visibility 0s;
+}
+
+/* Keep both panels aligned */
+.lamp-login-panel .auth-panel-content,
+.lamp-login-panel .auth-panel {
+  box-sizing: border-box;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .lamp-login-panel .auth-panel-content {
+    width: 100%;
+  }
+
+  .lamp-login-panel .auth-panel {
+    transform: translate3d(24px, 0, 0) scale(.99);
+  }
+
+  .lamp-login-panel .auth-panel-login:not(.active) {
+    transform: translate3d(-24px, 0, 0) scale(.99);
+  }
+
+  .lamp-login-panel .auth-panel-register:not(.active) {
+    transform: translate3d(24px, 0, 0) scale(.99);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .lamp-login-panel .auth-panel,
+  .lamp-login-panel .auth-panel.active {
+    transition: none;
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   AGRIHUB AURA SELECTOR
+   Matches LampScene.jsx class names
+========================================= */
+
+.lamp-login.harvest-scene .lamp-aura-selector {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: -48px;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  padding: 10px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+
+  background: rgba(25, 8, 17, 0.82);
+  box-shadow:
+    0 0 18px rgba(165, 46, 72, 0.18),
+    inset 0 0 14px rgba(255, 255, 255, 0.04);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.lamp-login.harvest-scene .lamp-aura-button {
+  position: relative;
+  display: block;
+
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+
+  background: var(--aura-color);
+  cursor: pointer;
+
+  box-shadow:
+    0 0 8px rgba(var(--aura-glow), 0.75),
+    0 0 17px rgba(var(--aura-glow), 0.4);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.lamp-login.harvest-scene .lamp-aura-button:hover {
+  transform: scale(1.18);
+  border-color: #fff;
+  box-shadow:
+    0 0 12px rgba(var(--aura-glow), 0.95),
+    0 0 25px rgba(var(--aura-glow), 0.7);
+}
+
+.lamp-login.harvest-scene .lamp-aura-button.selected {
+  border-color: #fff;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.12),
+    0 0 13px rgba(var(--aura-glow), 0.95),
+    0 0 27px rgba(var(--aura-glow), 0.65);
+}
+
+.lamp-login.harvest-scene .lamp-aura-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+@media (max-width: 600px) {
+  .lamp-login.harvest-scene .lamp-aura-selector {
+    bottom: -42px;
+    gap: 10px;
+    padding: 8px 13px;
+  }
+
+  .lamp-login.harvest-scene .lamp-aura-button {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-login.harvest-scene .lamp-aura-button {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   FIX: MATCH ACTUAL LAMP SCENE JSX CLASSES
+========================================= */
+
+/* Brand header */
+.lamp-login.harvest-scene .lamp-header {
+  position: relative;
+  z-index: 10;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: center;
+  align-self: start;
+  width: 100%;
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
+
+.lamp-login.harvest-scene .lamp-brand {
+  display: inline-block;
+  color: #fff7f5;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+}
+
+/* Farmer cat button — actual JSX class */
+.lamp-login.harvest-scene .farmer-cat-trigger {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  width: min(100%, 360px);
+  aspect-ratio: 440 / 500;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 42%;
+  background: transparent;
+  cursor: pointer;
+  animation: farmer-cat-float 5s ease-in-out infinite;
+  transition: filter 350ms ease, transform 350ms ease;
+}
+
+.lamp-login.harvest-scene .farmer-cat-trigger .farmer-cat-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lamp-login.harvest-scene .farmer-cat-trigger:hover .farmer-cat-art,
+.lamp-login.harvest-scene .farmer-cat-trigger:focus-visible .farmer-cat-art {
+  filter:
+    drop-shadow(0 20px 24px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 18px rgba(var(--harvest-rgb), 0.6))
+    drop-shadow(0 0 34px rgba(var(--harvest-rgb), 0.28));
+  transform: scale(1.035) translateY(-4px);
+}
+
+.lamp-login.harvest-scene .farmer-cat-trigger:focus-visible {
+  outline: 2px solid var(--harvest-accent);
+  outline-offset: 9px;
+}
+
+/* Desktop: centered cat + account panel composition */
+@media (min-width: 900px) {
+  .lamp-login.harvest-scene {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(280px, 390px)
+      minmax(320px, 420px)
+      minmax(0, 1fr);
+    grid-template-rows: auto minmax(500px, 1fr);
+    align-items: center;
+    justify-items: stretch;
+    column-gap: clamp(16px, 2.5vw, 38px);
+  }
+
+  .lamp-login.harvest-scene .lamp-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .lamp-login.harvest-scene .harvest-stage {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    max-width: 390px;
+    min-height: 500px;
+    margin: 0;
+    justify-self: center;
+    align-self: center;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger {
+    width: min(100%, 360px);
+  }
+
+  .lamp-login.harvest-scene .harvest-login-panel {
+    grid-column: 3;
+    grid-row: 2;
+    width: 100%;
+    max-width: 420px;
+    margin: 0;
+    justify-self: center;
+    align-self: center;
+  }
+}
+
+/* Tablet and mobile: stack cat above panel */
+@media (max-width: 899px) {
+  .lamp-login.harvest-scene .lamp-header {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lamp-login.harvest-scene .harvest-stage {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .lamp-login.harvest-scene .harvest-login-panel {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger {
+    width: min(100%, 330px);
+  }
+}
+
+@media (max-width: 599px) {
+  .lamp-login.harvest-scene .lamp-header {
+    margin-bottom: 0.5rem;
+  }
+
+  .lamp-login.harvest-scene .harvest-stage {
+    min-height: 350px;
+    margin-bottom: 45px;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger {
+    width: min(100%, 290px);
+  }
+}
+
+
+/* =========================================
+   FIX: CREATE ACCOUNT TEXT BUTTON
+========================================= */
+
+.lamp-login.harvest-scene .lamp-register-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #c9aeb3;
+  text-align: center;
+}
+
+.lamp-login.harvest-scene .lamp-auth-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+
+  color: var(--harvest-accent);
+  background: transparent;
+
+  font: inherit;
+  font-weight: 800;
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--harvest-accent);
+  text-underline-offset: 4px;
+
+  cursor: pointer;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+
+  transition:
+    color 200ms ease,
+    text-shadow 200ms ease;
+}
+
+.lamp-login.harvest-scene .lamp-auth-switch:hover {
+  color: #fff;
+  background: transparent;
+  box-shadow: 0 0 14px rgba(var(--harvest-rgb), 0.35);
+  text-shadow: 0 0 12px rgba(var(--harvest-rgb), 0.8);
+}
+
+.lamp-login.harvest-scene .lamp-auth-switch:focus-visible {
+  outline: 2px solid var(--harvest-accent);
+  outline-offset: 4px;
+}
+
+.lamp-login.harvest-scene .lamp-auth-switch:active {
+  transform: scale(0.98);
+}
+
+
+/* =========================================
+   FIX: KEEP CAT FULLY INSIDE THE SCREEN
+========================================= */
+
+@media (min-width: 900px) {
+  .lamp-login.harvest-scene {
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    align-content: center;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .lamp-login.harvest-scene .harvest-stage {
+    position: relative;
+    inset: auto;
+    transform: none;
+
+    height: auto;
+    min-height: 0;
+    max-height: calc(100svh - 150px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 0;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger {
+    position: relative;
+    inset: auto;
+    transform: none;
+
+    width: min(100%, 320px);
+    max-height: calc(100svh - 190px);
+    aspect-ratio: 440 / 500;
+
+    margin: 0;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger .farmer-cat-art {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .lamp-login.harvest-scene .harvest-login-panel {
+    position: relative;
+    inset: auto;
+    transform: none;
+
+    align-self: center;
+    margin: 0;
+  }
+}
+
+
+/* MOVE FARMER CAT UP */
+@media (min-width: 900px) {
+  .lamp-login.harvest-scene .harvest-stage {
+    transform: translateY(-100px) !important;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger {
+    transform: translateY(-15px);
+  }
+}
+
+
+/* FINAL CAT ALIGNMENT + THEME GLOW */
+@media (min-width: 900px) {
+  .lamp-login.harvest-scene .harvest-stage {
+    transform: translateY(-115px) !important;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger {
+    transform: translateY(-15px);
+    transition: filter 350ms ease, transform 350ms ease;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger .farmer-cat-art {
+    filter:
+      drop-shadow(0 0 10px rgba(var(--harvest-rgb), 0.25))
+      drop-shadow(0 0 22px rgba(var(--harvest-rgb), 0.18));
+    transition: filter 350ms ease;
+  }
+
+  .lamp-login.harvest-scene.is-on .farmer-cat-trigger .farmer-cat-art {
+    filter:
+      drop-shadow(0 0 14px rgba(var(--harvest-rgb), 0.45))
+      drop-shadow(0 0 30px rgba(var(--harvest-rgb), 0.3));
+  }
+}
+
+
+/* =========================================
+   MATCH FARMER CAT HEIGHT TO LOGIN PANEL
+========================================= */
+
+@media (min-width: 900px) {
+  .lamp-login.harvest-scene {
+    align-items: center;
+    align-content: center;
+  }
+
+  .lamp-login.harvest-scene .harvest-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+
+    transform: none !important;
+    margin: 0;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger {
+    width: auto;
+    height: min(75vh, 560px);
+    max-height: 100%;
+    aspect-ratio: 440 / 500;
+
+    transform: none !important;
+    margin: 0;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger .farmer-cat-art {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .lamp-login.harvest-scene .harvest-login-panel {
+    align-self: center;
+    margin: 0;
+  }
+}
+
+
+/* RESTORE CAT POSITION */
+@media (min-width: 900px) {
+  .lamp-login.harvest-scene .harvest-stage {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    transform: translateY(-100px) !important;
+    align-self: center;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger {
+    width: min(100%, 320px) !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 440 / 500;
+    transform: none !important;
+  }
+
+  .lamp-login.harvest-scene .farmer-cat-trigger .farmer-cat-art {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+
+/* =========================================
+   FARMER CAT — BRIGHT PREMIUM AURA
+========================================= */
+
+/* Remove the old expanding energy circles */
+.harvest-scene .harvest-energy-core,
+.harvest-scene .lamp-energy-core {
+  display: none !important;
+}
+
+/* Bright theme-matched glow around the cat */
+.lamp-login.harvest-scene .farmer-cat-trigger {
+  position: relative;
+  isolation: isolate;
+}
+
+.lamp-login.harvest-scene .farmer-cat-trigger .farmer-cat-art {
+  position: relative;
+  z-index: 2;
+  filter:
+    drop-shadow(0 0 12px rgba(var(--harvest-rgb), 0.65))
+    drop-shadow(0 0 28px rgba(var(--harvest-rgb), 0.48))
+    drop-shadow(0 0 55px rgba(var(--harvest-rgb), 0.28));
+  transition: filter 400ms ease;
+}
+
+/* Stronger glow when the lamp is activated */
+.lamp-login.harvest-scene.is-on .farmer-cat-trigger .farmer-cat-art {
+  filter:
+    drop-shadow(0 0 16px rgba(var(--harvest-rgb), 0.8))
+    drop-shadow(0 0 38px rgba(var(--harvest-rgb), 0.62))
+    drop-shadow(0 0 75px rgba(var(--harvest-rgb), 0.4));
+}
+
+/* Soft light surrounding the entire cat area */
+.lamp-login.harvest-scene .harvest-stage::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 125%;
+  height: 110%;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(var(--harvest-rgb), 0.24) 0%,
+    rgba(var(--harvest-rgb), 0.14) 38%,
+    rgba(var(--harvest-rgb), 0.06) 62%,
+    transparent 78%
+  );
+  filter: blur(30px);
+}
+
+
+/* REMOVE OLD ENERGY CORE EFFECT */
+.lamp-login.harvest-scene .lamp-energy-core,
+.lamp-login.harvest-scene .harvest-energy-core {
+  display: none !important;
+}
+
+
+/* =========================================
+   AGRIHUB — POWERFUL FARMER CAT AURA
+========================================= */
+
+/* Wide aura connecting cat and login card */
+.lamp-login.harvest-scene::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 85%;
+  height: 75%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse,
+    rgba(var(--harvest-rgb), 0.32) 0%,
+    rgba(var(--harvest-rgb), 0.20) 35%,
+    rgba(var(--harvest-rgb), 0.09) 62%,
+    transparent 80%
+  );
+  filter: blur(55px);
+}
+
+/* Farmer Cat powerful glow */
+.lamp-login.harvest-scene.is-on .farmer-cat-trigger .farmer-cat-art {
+  filter:
+    drop-shadow(0 0 12px rgba(var(--harvest-rgb), 0.95))
+    drop-shadow(0 0 30px rgba(var(--harvest-rgb), 0.8))
+    drop-shadow(0 0 65px rgba(var(--harvest-rgb), 0.6))
+    drop-shadow(0 0 100px rgba(var(--harvest-rgb), 0.35));
+}
+
+/* Login card illuminated by the cat aura */
+.lamp-login.harvest-scene.is-on .lamp-form-card {
+  border: 1px solid rgba(var(--harvest-rgb), 0.9);
+
+  box-shadow:
+    0 0 12px rgba(var(--harvest-rgb), 0.65),
+    0 0 30px rgba(var(--harvest-rgb), 0.55),
+    0 0 60px rgba(var(--harvest-rgb), 0.35),
+    0 0 95px rgba(var(--harvest-rgb), 0.2),
+    inset 0 0 22px rgba(var(--harvest-rgb), 0.14);
+
+  transition:
+    box-shadow 400ms ease,
+    border-color 400ms ease;
+}
+
+/* Form button glow */
+.lamp-login.harvest-scene.is-on .lamp-submit {
+  box-shadow:
+    0 0 12px rgba(var(--harvest-rgb), 0.65),
+    0 0 30px rgba(var(--harvest-rgb), 0.4);
+}
+
+/* Stronger illumination on hover */
+.lamp-login.harvest-scene .lamp-form-card:hover {
+  border-color: var(--harvest-accent);
+  box-shadow:
+    0 0 15px rgba(var(--harvest-rgb), 0.85),
+    0 0 38px rgba(var(--harvest-rgb), 0.65),
+    0 0 75px rgba(var(--harvest-rgb), 0.42),
+    inset 0 0 28px rgba(var(--harvest-rgb), 0.2);
+}
+
+
+/* =========================================
+   AGRIHUB — ENCHANTED HARVEST NIGHT
+   Premium magical farm atmosphere
+========================================= */
+
+
+
+/* AGRIHUB — ENCHANTED HARVEST NIGHT BACKGROUND */
+
+.lamp-login.harvest-scene {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+/* Background layer */
+.lamp-login.harvest-scene .lamp-background {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  overflow: hidden;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(var(--harvest-rgb), 0.16),
+      transparent 52%
+    ),
+    linear-gradient(
+      180deg,
+      #160d1d 0%,
+      #211222 38%,
+      #301725 68%,
+      #170e19 100%
+    ) !important;
+}
+
+/* Distant atmospheric glow */
+.lamp-login.harvest-scene .lamp-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 30%,
+      rgba(197, 138, 69, 0.13),
+      transparent 25%
+    ),
+    radial-gradient(
+      ellipse at 85% 25%,
+      rgba(181, 31, 66, 0.13),
+      transparent 28%
+    ),
+    radial-gradient(
+      ellipse at 50% 75%,
+      rgba(var(--harvest-rgb), 0.13),
+      transparent 55%
+    );
+
+  filter: blur(28px);
+}
+
+/* Rolling hills and subtle crop rows */
+.lamp-login.harvest-scene .lamp-background::after {
+  content: "";
+  position: absolute;
+  inset: 38% -8% 0;
+
+  background:
+    repeating-linear-gradient(
+      168deg,
+      transparent 0px,
+      transparent 24px,
+      rgba(197, 138, 69, 0.075) 25px,
+      transparent 27px,
+      transparent 43px
+    ),
+    radial-gradient(
+      ellipse at 18% 100%,
+      #211421 0%,
+      #211421 35%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 78% 100%,
+      #281725 0%,
+      #281725 38%,
+      transparent 68%
+    ),
+    linear-gradient(
+      to top,
+      rgba(12, 9, 16, 0.92),
+      rgba(44, 24, 39, 0.45) 48%,
+      transparent 85%
+    );
+
+  opacity: 0.9;
+}
+
+/* Keep scene elements above the background */
+.lamp-login.harvest-scene .lamp-particle-field {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lamp-login.harvest-scene .lamp-header,
+.lamp-login.harvest-scene .harvest-stage,
+.lamp-login.harvest-scene .harvest-login-panel {
+  position: relative;
+  z-index: 2;
+}
+
+/* Soft golden fireflies */
+.lamp-login.harvest-scene .lamp-particle {
+  background: #ffe0a0 !important;
+  box-shadow:
+    0 0 6px rgba(255, 224, 160, 0.75),
+    0 0 14px rgba(255, 190, 90, 0.35) !important;
+  opacity: 0.55 !important;
+}
+
+
+/* AGRIHUB — DENSE ENCHANTED FIREFLY FIELD */
+
+.lamp-login.harvest-scene .lamp-particle-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lamp-login.harvest-scene .lamp-particle-field::before,
+.lamp-login.harvest-scene .lamp-particle-field::after {
+  content: "";
+  position: absolute;
+  left: 3%;
+  top: 10%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe7ac;
+}
+
+/* First firefly layer */
+.lamp-login.harvest-scene .lamp-particle-field::before {
+  box-shadow:
+    5vw 5vh 5px 1px #ffe0a0,
+    10vw 18vh 7px 1px #ffcf78,
+    15vw 40vh 5px 1px #ffe7ac,
+    20vw 12vh 6px 1px #ffd68a,
+    25vw 65vh 5px 1px #ffe7ac,
+    30vw 28vh 7px 1px #ffcf78,
+    35vw 8vh 5px 1px #ffe7ac,
+    40vw 50vh 6px 1px #ffd68a,
+    45vw 22vh 5px 1px #ffe7ac,
+    50vw 72vh 7px 1px #ffcf78,
+    55vw 15vh 5px 1px #ffe7ac,
+    60vw 42vh 6px 1px #ffd68a,
+    65vw 8vh 5px 1px #ffe7ac,
+    70vw 60vh 7px 1px #ffcf78,
+    75vw 25vh 5px 1px #ffe7ac,
+    80vw 48vh 6px 1px #ffd68a,
+    85vw 12vh 5px 1px #ffe7ac,
+    90vw 68vh 7px 1px #ffcf78,
+    95vw 35vh 5px 1px #ffe7ac,
+    8vw 82vh 6px 1px #ffd68a,
+    18vw 90vh 5px 1px #ffe7ac,
+    28vw 78vh 7px 1px #ffcf78,
+    38vw 88vh 5px 1px #ffe7ac,
+    48vw 92vh 6px 1px #ffd68a,
+    58vw 84vh 5px 1px #ffe7ac,
+    68vw 95vh 7px 1px #ffcf78,
+    78vw 82vh 5px 1px #ffe7ac,
+    88vw 90vh 6px 1px #ffd68a,
+    98vw 82vh 5px 1px #ffe7ac;
+
+  opacity: .8;
+  filter: drop-shadow(0 0 6px #ffcf78);
+  animation: agri-dense-float-one 13s ease-in-out infinite alternate;
+}
+
+/* Second firefly layer */
+.lamp-login.harvest-scene .lamp-particle-field::after {
+  box-shadow:
+    3vw 30vh 7px 1px #ffcf78,
+    12vw 55vh 5px 1px #ffe7ac,
+    22vw 35vh 6px 1px #ffd68a,
+    32vw 58vh 5px 1px #ffe7ac,
+    42vw 38vh 7px 1px #ffcf78,
+    52vw 55vh 5px 1px #ffe7ac,
+    62vw 30vh 6px 1px #ffd68a,
+    72vw 45vh 5px 1px #ffe7ac,
+    82vw 32vh 7px 1px #ffcf78,
+    92vw 52vh 5px 1px #ffe7ac,
+    7vw 70vh 6px 1px #ffd68a,
+    17vw 75vh 5px 1px #ffe7ac,
+    27vw 15vh 7px 1px #ffcf78,
+    37vw 72vh 5px 1px #ffe7ac,
+    47vw 10vh 6px 1px #ffd68a,
+    57vw 78vh 5px 1px #ffe7ac,
+    67vw 18vh 7px 1px #ffcf78,
+    77vw 72vh 5px 1px #ffe7ac,
+    87vw 20vh 6px 1px #ffd68a,
+    97vw 75vh 5px 1px #ffe7ac;
+
+  opacity: .7;
+  filter: drop-shadow(0 0 8px #ffcf78);
+  animation: agri-dense-float-two 19s ease-in-out infinite alternate;
+}
+
+@keyframes agri-dense-float-one {
+  from { transform: translate(0, 15px); opacity: .4; }
+  to { transform: translate(22px, -28px); opacity: .95; }
+}
+
+@keyframes agri-dense-float-two {
+  from { transform: translate(15px, 20px); opacity: .35; }
+  to { transform: translate(-20px, -25px); opacity: .9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-login.harvest-scene .lamp-particle-field::before,
+  .lamp-login.harvest-scene .lamp-particle-field::after {
+    animation: none !important;
+  }
+}
+
+
+/* GOOGLE SIGN-IN BUTTON */
+
+.lamp-login.harvest-scene .lamp-google-button {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+  padding: .7rem 1rem;
+
+  border: 1px solid rgba(255, 220, 225, .25);
+  border-radius: 10px;
+
+  color: #fff5f3;
+  background: rgba(35, 18, 29, .85);
+
+  font-size: .92rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.lamp-login.harvest-scene .lamp-google-button:hover:not(:disabled) {
+  background: rgba(90, 35, 57, .9);
+  border-color: var(--harvest-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(var(--harvest-rgb), .25);
+}
+
+.lamp-login.harvest-scene .lamp-google-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.lamp-login.harvest-scene .lamp-google-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+
+.lamp-login.harvest-scene .lamp-google-button {
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lamp-login.harvest-scene .lamp-google-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  position: static;
+}
+
+
+/* FACEBOOK SIGN-IN BUTTON */
+
+.lamp-login.harvest-scene .lamp-facebook-button {
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: .7rem 1rem;
+
+  border: 1px solid rgba(255, 220, 225, .25);
+  border-radius: 10px;
+
+  color: #fff5f3;
+  background: rgba(35, 18, 29, .85);
+
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: background 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.lamp-login.harvest-scene .lamp-facebook-button:hover:not(:disabled) {
+  background: rgba(24, 55, 100, .9);
+  border-color: #1877F2;
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(24, 119, 242, .25);
+}
+
+.lamp-login.harvest-scene .lamp-facebook-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.lamp-login.harvest-scene .lamp-facebook-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.lamp-login.harvest-scene .lamp-facebook-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+
+  color: #1877F2;
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* FACEBOOK LOGIN CONFIRMATION */
+
+.lamp-login.harvest-scene .lamp-facebook-confirmation {
+  text-align: center;
+  animation: facebookConfirmEnter 500ms ease both;
+}
+
+.lamp-login.harvest-scene .lamp-facebook-confirmation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  color: #fff;
+  background: #1877F2;
+  font-size: 32px;
+  font-weight: 800;
+  box-shadow: 0 0 25px rgba(24, 119, 242, .4);
+}
+
+.lamp-login.harvest-scene .lamp-facebook-confirmation .lamp-submit {
+  width: 100%;
+  margin-top: 20px;
+}
+
+@keyframes facebookConfirmEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

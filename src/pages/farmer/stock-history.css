@@ -1,0 +1,297 @@
+
+/* =========================================
+   AGRIHUB - STOCK HISTORY BUTTON SYSTEM
+   Frontend styling only
+========================================= */
+
+.stock-history-page {
+  --history-button-height: 44px;
+  --history-button-radius: 10px;
+  --history-button-bg: #8f243f;
+  --history-button-hover: #ad2e4d;
+  --history-button-text: #fff5f6;
+  --history-button-border: #a83b55;
+}
+
+/* Shared button dimensions */
+.stock-history-page .btn,
+.stock-history-page .stock-history-modal-close,
+.stock-history-page .stock-history-clear {
+  min-height: var(--history-button-height);
+  height: var(--history-button-height);
+  min-width: 132px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--history-button-radius);
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Same background and border */
+.stock-history-page .btn-primary,
+.stock-history-page .btn-ghost,
+.stock-history-page .stock-history-modal-close,
+.stock-history-page .stock-history-clear {
+  color: var(--history-button-text);
+  background: var(--history-button-bg);
+  border: 1px solid var(--history-button-border);
+  box-shadow: none;
+}
+
+/* Same hover effect */
+.stock-history-page .btn-primary:hover,
+.stock-history-page .btn-ghost:hover,
+.stock-history-page .stock-history-modal-close:hover,
+.stock-history-page .stock-history-clear:hover {
+  color: #ffffff;
+  background: var(--history-button-hover);
+  border-color: #d45a73;
+  transform: translateY(-1px);
+}
+
+/* Back and See More */
+.stock-history-page .stock-history-back,
+.stock-history-page .stock-history-see-more .btn {
+  min-width: 180px;
+}
+
+/* Clear filters */
+.stock-history-page .stock-history-clear {
+  min-width: 132px;
+}
+
+/* Close X button */
+.stock-history-page .stock-history-modal-close {
+  min-width: 44px;
+  width: 44px;
+  padding: 0;
+  font-size: 1.5rem;
+  flex: 0 0 44px;
+}
+
+/* Pagination buttons */
+.stock-history-page .stock-history-pagination .btn {
+  min-width: 132px;
+  height: var(--history-button-height);
+  min-height: var(--history-button-height);
+  padding: 0 16px;
+  font-size: 0.84rem;
+}
+
+/* Disabled state */
+.stock-history-page .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Main See More section */
+.stock-history-page .stock-history-see-more .btn {
+  margin-top: 8px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .stock-history-page .stock-history-back,
+  .stock-history-page .stock-history-see-more .btn,
+  .stock-history-page .stock-history-modal-footer .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stock-history-page .stock-history-pagination {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stock-history-page .stock-history-pagination .btn {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .stock-history-page .stock-history-pagination > span {
+    text-align: center;
+    font-size: 0.78rem;
+  }
+}
+
+
+/* STOCK MOVEMENT BADGES - EQUAL SIZE */
+
+.stock-history-page .stock-history-preview-type {
+  width: 170px;
+  min-width: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stock-history-page .stock-history-preview-type > * {
+  width: 170px;
+  min-width: 170px;
+  min-height: 30px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .stock-history-page .stock-history-preview-type {
+    width: 145px;
+    min-width: 145px;
+  }
+
+  .stock-history-page .stock-history-preview-type > * {
+    width: 145px;
+    min-width: 145px;
+  }
+}
+
+
+/* =========================================
+   STOCK HISTORY - MOVEMENT BADGE ALIGNMENT
+========================================= */
+
+/* Equal columns for all three recent records */
+.stock-history-page .stock-history-preview-item {
+  display: grid;
+  grid-template-columns: 4px minmax(0, 1fr) 170px 130px;
+  align-items: center;
+  column-gap: 16px;
+}
+
+/* Same badge dimensions in preview and modal */
+.stock-history-page .stock-history-movement-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 170px !important;
+  min-width: 170px !important;
+  max-width: 170px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  padding: 0 10px !important;
+  box-sizing: border-box !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center !important;
+  line-height: 1 !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+}
+
+/* Center badges in the preview column */
+.stock-history-page .stock-history-preview-type {
+  width: 170px;
+  min-width: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Reserve equal table space for movement labels */
+.stock-history-page .stock-history-movement-cell {
+  width: 190px;
+  min-width: 190px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.stock-history-page .stock-history-table
+.stock-history-movement-badge {
+  margin: 0 auto;
+}
+
+/* Keep the quantity column aligned */
+.stock-history-page .stock-history-preview-quantity {
+  width: 130px;
+  min-width: 130px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Responsive preview */
+@media (max-width: 700px) {
+  .stock-history-page .stock-history-preview-item {
+    grid-template-columns: 4px minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .stock-history-page .stock-history-preview-type {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .stock-history-page .stock-history-preview-quantity {
+    grid-column: 2;
+    width: auto;
+    min-width: 0;
+    text-align: left;
+  }
+}
+
+
+/* PAGINATION - KEEP EVERYTHING ON ONE LINE */
+
+.stock-history-page .stock-history-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+.stock-history-page .stock-history-pagination > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.stock-history-page .stock-history-pagination > span small {
+  display: inline !important;
+  margin-left: 5px;
+  white-space: nowrap;
+  font-size: inherit;
+}
+
+.stock-history-page .stock-history-pagination .btn {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+  .stock-history-page .stock-history-pagination {
+    gap: 8px;
+  }
+
+  .stock-history-page .stock-history-pagination > span {
+    font-size: 0.72rem;
+    gap: 3px;
+  }
+}

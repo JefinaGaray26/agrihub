@@ -1,0 +1,519 @@
+
+/* AGRIHUB - Map Location Picker */
+
+.agri-map-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  padding: 20px;
+  border: 1px solid rgba(190, 54, 75, 0.28);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top right, rgba(126, 25, 45, 0.16), transparent 42%),
+    #160d12;
+  color: #fff1f2;
+}
+
+.agri-map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.agri-map-eyebrow {
+  margin: 0 0 5px;
+  color: #d66a7c;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.agri-map-heading h3 {
+  margin: 0;
+  color: #fff4f3;
+}
+
+.agri-map-heading p {
+  margin: 7px 0 0;
+  color: #bda9ae;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.agri-map-current-button {
+  flex-shrink: 0;
+  border: 1px solid rgba(220, 75, 98, 0.45);
+  border-radius: 10px;
+  background: rgba(145, 30, 53, 0.2);
+  color: #ffe8eb;
+  transition: 0.2s ease;
+}
+
+.agri-map-current-button:hover {
+  border-color: #e45b72;
+  background: rgba(173, 38, 64, 0.35);
+}
+
+.agri-map-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.agri-map-search input {
+  min-width: 0;
+  flex: 1;
+  background: #24151b !important;
+  border: 1px solid rgba(190, 75, 94, 0.35) !important;
+  color: #fff1f2 !important;
+  color-scheme: dark;
+}
+
+.agri-map-search input::placeholder {
+  color: #a9959a;
+}
+
+.agri-map-search button {
+  flex-shrink: 0;
+}
+
+.agri-map-error {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid rgba(235, 91, 110, 0.3);
+  border-radius: 9px;
+  background: rgba(132, 25, 44, 0.17);
+  color: #ffabb7;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.agri-map-frame {
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  border: 1px solid rgba(205, 72, 93, 0.38);
+  border-radius: 15px;
+  background: #21151a;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+
+.agri-leaflet-map {
+  width: 100%;
+  height: 100%;
+  background: #21151a;
+  z-index: 1;
+}
+
+.agri-leaflet-map .leaflet-control-zoom a {
+  background: #26151c;
+  color: #ffe9ed;
+  border-color: rgba(205, 72, 93, 0.35);
+}
+
+.agri-leaflet-map .leaflet-control-zoom a:hover {
+  background: #54202e;
+  color: #fff;
+}
+
+.agri-leaflet-map .leaflet-control-attribution {
+  background: rgba(20, 12, 16, 0.82);
+  color: #d8c4c8;
+}
+
+.agri-leaflet-map .leaflet-control-attribution a {
+  color: #f08b9b;
+}
+
+.agri-map-hint {
+  margin: 0;
+  color: #bda9ae;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.agri-map-coordinates {
+  padding: 15px;
+  border: 1px solid rgba(190, 54, 75, 0.22);
+  border-radius: 12px;
+  background: rgba(69, 24, 36, 0.2);
+}
+
+.agri-map-coordinate-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.agri-map-coordinate-heading h4 {
+  margin: 0;
+  color: #ffe9ec;
+  font-size: 0.92rem;
+}
+
+.agri-map-selected {
+  color: #e99aa7;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.agri-map-coordinate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.agri-map-coordinate-grid input {
+  background: #24151b !important;
+  border: 1px solid rgba(190, 75, 94, 0.35) !important;
+  color: #fff1f2 !important;
+  color-scheme: dark;
+}
+
+.agri-map-external-link {
+  align-self: flex-start;
+  color: #f18a9b;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.agri-map-external-link:hover {
+  color: #ffc0ca;
+  text-decoration: underline;
+}
+
+.agri-map-disclaimer {
+  margin: 0;
+  color: #9e898f;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .agri-map-picker {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .agri-map-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .agri-map-current-button {
+    width: 100%;
+  }
+
+  .agri-map-search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .agri-map-search button {
+    width: 100%;
+  }
+
+  .agri-map-frame {
+    height: 300px;
+  }
+
+  .agri-map-coordinate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .agri-map-coordinate-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* AGRIHUB map search suggestions */
+
+.agri-map-search-wrap {
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+}
+
+.agri-map-search-wrap .agri-map-search {
+  width: 100%;
+}
+
+.agri-map-suggestions {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  right: 0;
+  z-index: 1200;
+  max-height: 270px;
+  overflow-y: auto;
+  border: 1px solid rgba(205, 72, 93, 0.45);
+  border-radius: 12px;
+  background: #1c1016;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
+}
+
+.agri-map-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 14px;
+  border: 0;
+  border-bottom: 1px solid rgba(205, 72, 93, 0.14);
+  background: transparent;
+  color: #fff1f2;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.agri-map-suggestion:last-child {
+  border-bottom: 0;
+}
+
+.agri-map-suggestion:hover,
+.agri-map-suggestion:focus-visible {
+  outline: none;
+  background: rgba(174, 39, 62, 0.2);
+}
+
+.agri-map-suggestion-icon {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(222, 79, 102, 0.35);
+  border-radius: 10px;
+  background: rgba(166, 35, 58, 0.18);
+  color: #ff9cac;
+  font-size: 1.3rem;
+}
+
+.agri-map-suggestion-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agri-map-suggestion-text strong {
+  overflow-wrap: anywhere;
+  color: #fff0f2;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.agri-map-suggestion-text small {
+  color: #bda5ab;
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.agri-map-suggestion-status {
+  padding: 15px;
+  color: #c7adb3;
+  font-size: 0.83rem;
+  text-align: center;
+}
+
+.agri-map-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid rgba(209, 59, 80, 0.35);
+  border-radius: 12px;
+  background: rgba(112, 25, 43, 0.2);
+}
+
+.agri-map-confirmation-icon {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #a92b43;
+  color: #fff;
+  font-weight: 800;
+}
+
+.agri-map-confirmation-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.agri-map-confirmation-content strong {
+  color: #ffe9ed;
+  font-size: 0.9rem;
+}
+
+.agri-map-confirmation-content p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #e3cbd0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.agri-map-confirmation-content small {
+  color: #d77b8b;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .agri-map-suggestions {
+    max-height: 220px;
+  }
+
+  .agri-map-suggestion {
+    padding: 11px;
+  }
+
+  .agri-map-confirmation {
+    padding: 12px;
+  }
+}
+
+
+/* AGRIHUB - Dark Crimson Location Suggestions */
+.agri-map-search-wrap {
+  position: relative;
+  z-index: 1000;
+}
+
+.agri-map-suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 2000;
+
+  background: #241017 !important;
+  border: 1px solid rgba(209, 59, 80, 0.55) !important;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+
+  max-height: 280px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px;
+}
+
+.agri-map-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+
+  background: transparent !important;
+  color: #fff4f1 !important;
+  border: none !important;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.agri-map-suggestion:hover,
+.agri-map-suggestion:focus {
+  background: #481b29 !important;
+  color: #ffffff !important;
+  outline: none;
+}
+
+.agri-map-suggestion-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.agri-map-suggestion-text strong {
+  color: #fff4f1 !important;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.agri-map-suggestion-text small {
+  color: #c9aeb4 !important;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.agri-map-suggestion-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+
+  background: rgba(189, 38, 63, 0.18) !important;
+  color: #ff8295 !important;
+}
+
+.agri-map-suggestion-icon span {
+  color: #ff8295 !important;
+}
+
+.agri-map-suggestion-status {
+  padding: 14px;
+  color: #d8c1c5 !important;
+  background: #241017 !important;
+  font-size: 12px;
+  text-align: center;
+}
+
+
+/* Search icon color */
+.agri-map-search > span {
+  color: #ff7188 !important;
+  opacity: 1 !important;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* Keep the search icon visible */
+.agri-map-search > span[aria-hidden="true"] {
+  color: #ff7188 !important;
+}
+
+
+/* AGRIHUB Search Button */
+.agri-map-search button {
+  background: linear-gradient(135deg, #bd263f, #8f1932) !important;
+  color: #ffffff !important;
+  border: 1px solid #d94b63 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+.agri-map-search button:hover {
+  background: linear-gradient(135deg, #d93652, #a8203b) !important;
+  color: #ffffff !important;
+}
+
+.agri-map-search button:disabled {
+  background: #713044 !important;
+  color: #ffffff !important;
+  opacity: 0.7 !important;
+}

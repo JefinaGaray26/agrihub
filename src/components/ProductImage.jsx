@@ -1,21 +1,62 @@
+
 import { useState } from 'react';
 import { productInitial } from '../lib/marketplace.js';
+import './product-image.css';
 
-// A product picture, or a simple placeholder with the first letter of the name.
-// The placeholder is also used if the picture fails to load.
-// "size" is "card" or "large" and only changes the style.
 export default function ProductImage({ product, size = 'card' }) {
   const [failed, setFailed] = useState(false);
-  const showImage = product.imageUrl && !failed;
+  const [loaded, setLoaded] = useState(false);
+
+  const imageUrl = product?.imageUrl;
+  const productName = product?.name || 'Agricultural product';
+  const showImage = Boolean(imageUrl) && !failed;
 
   return (
-    <div className={`product-media product-media-${size}`}>
+    <div
+      className={[
+        'agri-product-media',
+        `agri-product-media-${size}`,
+        loaded ? 'is-loaded' : '',
+        failed || !imageUrl ? 'has-placeholder' : '',
+      ].filter(Boolean).join(' ')}
+      role="img"
+      aria-label={`Product image: ${productName}`}
+    >
       {showImage ? (
-        <img src={product.imageUrl} alt={product.name} loading="lazy" onError={() => setFailed(true)} />
+        <>
+          {!loaded && (
+            <div className="agri-image-loading" aria-hidden="true">
+              <span className="agri-image-loader" />
+              <span className="agri-image-loading-text">
+                Loading image...
+              </span>
+            </div>
+          )}
+
+          <img
+            src={imageUrl}
+            alt=""
+            loading={size === 'large' ? 'eager' : 'lazy'}
+            decoding="async"
+            onLoad={() => setLoaded(true)}
+            onError={() => {
+              setFailed(true);
+              setLoaded(false);
+            }}
+          />
+        </>
       ) : (
-        <span className="product-placeholder" aria-hidden="true">
-          {productInitial(product.name)}
-        </span>
+        <div className="agri-product-placeholder" aria-hidden="true">
+          <span className="agri-placeholder-icon">🌱</span>
+
+          <span className="agri-placeholder-letter">
+            {productInitial(productName)}
+          </span>
+
+          <span className="agri-placeholder-label">
+            Product Image
+          </span>
+        </div>
       )}
     </div>
   );

@@ -1,0 +1,402 @@
+
+/* =========================================
+   AGRIHUB — ORDER CONFIRMATION
+   Cinematic Burgundy / Crimson
+========================================= */
+
+.order-confirmation-page {
+  --confirm-text: #fff4f1;
+  --confirm-muted: #bba5a8;
+  --confirm-red: #d13b50;
+
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 45px 20px 65px;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(157, 32, 59, 0.25), transparent 48%),
+    radial-gradient(ellipse at 10% 80%, rgba(94, 20, 37, 0.17), transparent 38%);
+  color: var(--confirm-text);
+}
+
+.order-confirmation-page * {
+  box-sizing: border-box;
+}
+
+.confirmation-panel {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  padding: clamp(25px, 5vw, 48px);
+  overflow: hidden;
+  border: 1px solid rgba(203, 76, 96, 0.25);
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(135, 29, 50, 0.2), transparent 55%),
+    linear-gradient(145deg, rgba(48, 15, 25, 0.97), rgba(20, 8, 13, 0.98));
+  box-shadow: 0 25px 75px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.confirmation-success-icon {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 22px;
+  place-items: center;
+  border: 1px solid rgba(113, 207, 148, 0.35);
+  border-radius: 50%;
+  background: rgba(44, 132, 78, 0.16);
+  box-shadow: 0 0 35px rgba(56, 164, 97, 0.13);
+}
+
+.confirmation-success-icon span {
+  display: grid;
+  width: 49px;
+  height: 49px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #42a96c, #247b4a);
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+.confirmation-eyebrow {
+  margin: 0 0 12px;
+  color: #e47b8b;
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.2em;
+}
+
+.confirmation-title {
+  margin: 0;
+  color: var(--confirm-text);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 950;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+}
+
+.confirmation-title span {
+  color: var(--confirm-red);
+}
+
+.confirmation-description {
+  max-width: 540px;
+  margin: 17px auto 30px;
+  color: var(--confirm-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+/* Order summary */
+
+.confirmation-orders {
+  margin-top: 28px;
+  padding: 21px;
+  border: 1px solid rgba(203, 76, 96, 0.19);
+  border-radius: 17px;
+  background: rgba(10, 5, 8, 0.35);
+  text-align: left;
+}
+
+.confirmation-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.confirmation-label {
+  margin: 0 0 5px;
+  color: #d87585;
+  font-size: 0.64rem;
+  font-weight: 850;
+  letter-spacing: 0.15em;
+}
+
+.confirmation-section-heading h2 {
+  margin: 0;
+  color: var(--confirm-text);
+  font-size: 1.1rem;
+  font-weight: 850;
+}
+
+.confirmation-order-count {
+  padding: 7px 10px;
+  border: 1px solid rgba(209, 59, 80, 0.3);
+  border-radius: 8px;
+  background: rgba(164, 40, 63, 0.15);
+  color: #f19aaa;
+  font-size: 0.65rem;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.confirmation-order-list {
+  display: grid;
+  gap: 10px;
+}
+
+.confirmation-order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid rgba(203, 76, 96, 0.13);
+  border-radius: 12px;
+  background: rgba(59, 18, 30, 0.45);
+}
+
+.confirmation-order-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.confirmation-order-icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(177, 47, 70, 0.17);
+  font-size: 1.2rem;
+}
+
+.confirmation-order-info > div,
+.confirmation-order-total {
+  display: grid;
+  gap: 5px;
+}
+
+.confirmation-order-caption {
+  color: var(--confirm-muted);
+  font-size: 0.61rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.confirmation-order-info strong {
+  color: #fff0ed;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.confirmation-order-total {
+  justify-items: end;
+  text-align: right;
+}
+
+.confirmation-order-total span {
+  color: var(--confirm-muted);
+  font-size: 0.7rem;
+}
+
+.confirmation-order-total strong {
+  color: #ff9aaa;
+  font-size: 1rem;
+}
+
+/* Empty notice */
+
+.confirmation-empty-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 25px 0;
+  padding: 17px;
+  border: 1px solid rgba(203, 76, 96, 0.2);
+  border-radius: 13px;
+  background: rgba(10, 5, 8, 0.35);
+  text-align: left;
+}
+
+.confirmation-empty-notice span {
+  font-size: 1.1rem;
+}
+
+.confirmation-empty-notice p {
+  margin: 0;
+  color: var(--confirm-muted);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+/* Payment method */
+
+.confirmation-payment {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 21px;
+  padding: 16px;
+  border: 1px solid rgba(203, 76, 96, 0.18);
+  border-radius: 13px;
+  background: rgba(12, 6, 9, 0.38);
+  text-align: left;
+}
+
+.confirmation-payment-icon {
+  font-size: 1.6rem;
+}
+
+.confirmation-payment > div {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+}
+
+.confirmation-payment strong {
+  color: #fff0ed;
+  font-size: 0.88rem;
+}
+
+.confirmation-payment p {
+  margin: 0;
+  color: var(--confirm-muted);
+  font-size: 0.74rem;
+}
+
+.confirmation-payment-status {
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(49, 139, 83, 0.15);
+  color: #8bdaa8;
+  font-size: 0.61rem;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+}
+
+/* Action buttons */
+
+.confirmation-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.confirmation-primary-button,
+.confirmation-secondary-button {
+  display: flex;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 17px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 0.83rem;
+  font-weight: 850;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.confirmation-primary-button {
+  border-color: rgba(255, 160, 174, 0.2);
+  background: linear-gradient(135deg, #d9445c, #a91f3b);
+  box-shadow: 0 8px 23px rgba(180, 34, 62, 0.22);
+  color: white;
+}
+
+.confirmation-primary-button span {
+  font-size: 1.15rem;
+}
+
+.confirmation-secondary-button {
+  border-color: rgba(203, 76, 96, 0.27);
+  background: rgba(72, 22, 35, 0.48);
+  color: #f2c1c8;
+}
+
+.confirmation-primary-button:hover,
+.confirmation-secondary-button:hover {
+  transform: translateY(-2px);
+}
+
+.confirmation-secondary-button:hover {
+  background: rgba(106, 29, 47, 0.55);
+}
+
+.confirmation-footer {
+  margin: 27px 0 0;
+  color: #b9949b;
+  font-size: 0.77rem;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .order-confirmation-page {
+    padding: 25px 13px 38px;
+  }
+
+  .confirmation-panel {
+    padding: 27px 17px;
+    border-radius: 19px;
+  }
+
+  .confirmation-success-icon {
+    width: 66px;
+    height: 66px;
+  }
+
+  .confirmation-success-icon span {
+    width: 43px;
+    height: 43px;
+    font-size: 1.5rem;
+  }
+
+  .confirmation-description {
+    font-size: 0.83rem;
+  }
+
+  .confirmation-orders {
+    padding: 14px;
+  }
+
+  .confirmation-order-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .confirmation-order-total {
+    width: 100%;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .confirmation-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .confirmation-payment {
+    flex-wrap: wrap;
+  }
+
+  .confirmation-payment-status {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirmation-primary-button,
+  .confirmation-secondary-button {
+    transition: none;
+  }
+
+  .confirmation-primary-button:hover,
+  .confirmation-secondary-button:hover {
+    transform: none;
+  }
+}
